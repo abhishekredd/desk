@@ -48,6 +48,39 @@ Model: declined, said it has no access to the policy and asked me to share it.
 Real answer: 14 days, 15% restocking fee (returns-policy-2026.md).
 Finding: this model is honest about not knowing, but it still cannot answer. No access to company knowledge.
 ### C2 Conversation
+you> List three product categories a B2B industrial supplier like Meridian would stock
+desk> - Valves and pipe fittings
+- Fasteners, such as bolts, nuts, and screws
+- Safety gear, such as gloves, goggles, and hard hats
+[turn 1 | in 157 out 37 | first token 2.9s, total 3.3s | session in 157 out 37 | history ~59/6000 est. tokens, 2 msgs]
+you> And what is the second one typically used for?
+desk> Fasteners, such as bolts, nuts, and screws, are used to hold parts together. Common uses include assembling machinery, securing brackets, and mounting equipment.
+[turn 2 | in 210 out 36 | first token 2.0s, total 2.3s | session in 367 out 73 | history ~118/6000 est. tokens, 4 msgs]
+you> What is the return window for opened items?
+desk> I don’t have access to Meridian’s return policy, so I can’t confirm whether opened items are eligible for return or what deadline applies. If you share the return terms from your order confirmation, I can help interpret them.
+[turn 3 | in 261 out 49 | first token 2.6s, total 3.0s | session in 628 out 122 | history ~192/6000 est. tokens, 6 msgs]
+you> /save test1
+you> /load test1
+[loaded 'test1': 6 messages. Continue the conversation.]
+you> What was the second category we talked about?
+desk> The second category was **fasteners**.
+[turn 4 | in 310 out 13 | first token 2.7s, total 3.5s | session in 906 out 120 | history ~199/6000 est. tokens, 8 msgs]
+
+- Break it results:
+/file emails\email_0[1-5].txt -- Extract the order lines: product, quantity, requested date
+| Product | Quantity | Requested date |
+|---|---:|---|
+| MS-BRG0210 — Deep Groove Ball Bearing 6305 | 24 | 2026-10-12 |
+| MS-BRG0110 — Tapered Roller Bearing 6208 | 8 | 2026-10-12 |
+| MS-ELC0110 — Motor Starter 415V | 6 | 2026-10-20 |
+| MS-ELC0100 — Push Button 415V | 30 | 2026-10-20 |
+| MS-VLV0280 — 4-inch Stainless Steel Check Valve | 4 | 2026-10-29 |
+| MS-TLS0190 — Allen Key Set - Industrial | 12 | 2026-11-16 |
+| MS-TLS0140 — Bench Vice - Professional | 2 | 2026-11-16 |
+| 1-inch PVC flange (SKU not provided) | 24 | By 2026-11-02 |
+| 3-inch PVC ball valve (SKU not provided) | 6 | By 2026-11-02 |
+
+Used 400 token imit to save token and it forgot first few questions, when did pin first it was storing the initial questions
 ### C3 Structured outputs
 ### C4 Naive RAG
 ### C5 Advanced RAG, measured   (ablation table here)

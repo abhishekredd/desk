@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from . import llm
+from . import chat, llm
 
 
 def main(argv=None) -> int:
@@ -17,7 +17,17 @@ def main(argv=None) -> int:
     ask.add_argument("--temperature", type=float, help="sampling temperature (some models reject it)")
     ask.add_argument("--simulate-failures", type=int, default=0, metavar="N",
                      help="fail the first N attempts with a fake 429 (to test retry; N=3 fails completely)")
+    chat_p = sub.add_parser("chat", help="interactive conversation (streamed, with saved sessions)")
+    chat_p.add_argument("--model", help="override DESK_MODEL")
+    chat_p.add_argument("--temperature", type=float)
+    chat_p.add_argument("--limit", type=int, default=chat.DEFAULT_LIMIT,
+                        help="history window in estimated tokens (try 400 to see it slide)")
+    chat_p.add_argument("--pin-first", action="store_true", help="never drop the first exchange")
     args = parser.parse_args(argv)
+
+    if args.cmd == "chat":
+        return chat.run_chat(model=args.model, temperature=args.temperature,
+                             limit=args.limit, pin_first=args.pin_first)
 
     try:
         res = llm.ask(" ".join(args.question), model=args.model, temperature=args.temperature,
