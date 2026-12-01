@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from . import chat, llm
+from . import chat, evaluate, extract, llm
 
 
 def main(argv=None) -> int:
@@ -23,7 +23,30 @@ def main(argv=None) -> int:
     chat_p.add_argument("--limit", type=int, default=chat.DEFAULT_LIMIT,
                         help="history window in estimated tokens (try 400 to see it slide)")
     chat_p.add_argument("--pin-first", action="store_true", help="never drop the first exchange")
+    ext = sub.add_parser("extract", help="extract structured OrderRequests from emails/ into results.jsonl")
+    ext.add_argument("--file", help="extract just this one email and print the JSON")
+    ext.add_argument("--model", help="override DESK_MODEL")
+    ext.add_argument("--temperature", type=float)
+    ext.add_argument("--limit", type=int, help="only the first N emails")
+    ext.add_argument("--out", default="results.jsonl", help="output file (default results.jsonl)")
+    lab = sub.add_parser("label-template", help="create labels/labels.json for you to fill in by hand")
+    lab.add_argument("--force", action="store_true", help="overwrite existing labels (careful!)")
+    ev = sub.add_parser("eval-extract", help="print field-level accuracy against your hand labels")
+    ev.add_argument("--results", default="results.jsonl")
+    sk = sub.add_parser("check-skus", help="check extracted SKUs against catalog.csv and the email text")
+    sk.add_argument("--results", default="results.jsonl")
     args = parser.parse_args(argv)
+
+    if args.cmd == "extract":
+        if args.file:
+            return extract.run_single(args.file, args.model, args.temperature)
+        return extract.run_batch(args.model, args.temperature, args.limit, args.out)
+    if args.cmd == "label-template":
+        return evaluate.write_label_template(args.force)
+    if args.cmd == "eval-extract":
+        return evaluate.run_eval(args.results)
+    if args.cmd == "check-skus":
+        return evaluate.check_skus(args.results)
 
     if args.cmd == "chat":
         return chat.run_chat(model=args.model, temperature=args.temperature,

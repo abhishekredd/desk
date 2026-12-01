@@ -239,6 +239,85 @@ def stream_chat(messages: list[dict], model: str | None = None, temperature: flo
             raise
 
 
+# ------------------------------------------------------------------ structured output
+STRICT = os.environ.get("DESK_STRICT", "1") != "0"   # set DESK_STRICT=0 if the API rejects the schema
+
+
+@dataclass
+class Completion:
+    text: str
+    input_tokens: int
+    output_tokens: int
+    latency_s: float
+    attempts: int
+    truncated: bool
+
+
+def _azure_json(model, system, messages, name, schema, temperature):
+    kwargs = {} if temperature is None else {"temperature": temperature}
+    r = _azure_client().responses.create(
+        model=model, instructions=system, input=messages, max_output_tokens=MAX_OUTPUT_TOKENS,
+        text={"format": {"type": "json_schema", "name": name, "schema": schema, "strict": STRICT}},
+        **kwargs)
+    return r.output_text, r.usage.input_tokens, r.usage.output_tokens, r.status == "incomplete"
+
+
+def _anthropic_json(model, system, messages, name, schema, temperature, bedrock=False):
+    """Claude path: force a single tool whose input_schema is our schema; the tool input is the JSON."""
+    import json
+
+    kwargs = {} if temperature is None else {"temperature": temperature}
+    tool = {"name": name, "description": "Record the extracted data.", "input_schema": schema}
+    r = _anthropic_client(bedrock).messages.create(
+        model=model, system=system, max_tokens=min(MAX_OUTPUT_TOKENS, 4096), messages=messages,
+        tools=[tool], tool_choice={"type": "tool", "name": name}, **kwargs)
+    block = next((b for b in r.content if b.type == "tool_use"), None)
+    text = json.dumps(block.input) if block else ""
+    return text, r.usage.input_tokens, r.usage.output_tokens, r.stop_reason == "max_tokens"
+
+
+def _json_provider():
+    name = os.environ.get("DESK_PROVIDER", "azure").lower()
+    if name == "azure":
+        import openai
+        return openai, _azure_json
+    if name == "bedrock":
+        import anthropic
+        return anthropic, lambda *a: _anthropic_json(*a, bedrock=True)
+    if name == "anthropic":
+        import anthropic
+        return anthropic, _anthropic_json
+    raise DeskError(f"Unknown DESK_PROVIDER '{name}'. Use azure, bedrock or anthropic.")
+
+
+def generate_json(system: str, messages: list[dict], schema: dict, schema_name: str,
+                  model: str | None = None, temperature: float | None = None,
+                  simulate_failures: int = 0) -> Completion:
+    """Challenge 3: one structured-output call (with the same retry/backoff as every other call).
+
+    Returns the raw JSON TEXT. The caller validates it; the API's schema mode is not trusted blindly.
+    """
+    model = model or _require("DESK_MODEL")
+    mod, call = _json_provider()
+    retryable = (mod.RateLimitError, mod.APIConnectionError, mod.InternalServerError, SimulatedRateLimit)
+    start = time.perf_counter()
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            if attempt <= simulate_failures:
+                raise SimulatedRateLimit("simulated 429 Too Many Requests")
+            text, tin, tout, truncated = call(model, system, messages, schema_name, schema, temperature)
+            return Completion(text, tin, tout, time.perf_counter() - start, attempt, truncated)
+        except retryable as e:
+            if attempt == MAX_ATTEMPTS:
+                raise _giving_up(e) from e
+            _backoff(attempt, e)
+        except Exception as e:
+            fatal = _fatal(mod, e, model)
+            if fatal:
+                raise fatal from e
+            raise
+
+
 def cost_usd(input_tokens: int, output_tokens: int) -> float | None:
     """Needs DESK_PRICE_IN_PER_M / DESK_PRICE_OUT_PER_M (USD per 1M tokens) in .env.
     Returns None (shown as n/a) if either is missing or not a number."""

@@ -1,0 +1,185 @@
+{
+  "_instructions": "Fill each email by READING IT (do not copy the model's output). customer = company, not person. intent = primary (priority complaint > return > order > status > other; cancellations and policy questions are 'other'). secondary_intents = other intents present. order_id = ID quoted or null. line_items: one per product line FOR AN ORDER OR A RETURN ONLY, sku = SKU written in the email (form MS-VLV0200) or null if only described in words; quantity = number as written (two dozen -> 2). 'description' is a note and is not scored. requested_date = YYYY-MM-DD or null (relative dates resolved from the email's Date header). urgency = low / normal / high.",
+  "_status": "DRAFT written by Claude on 2026-12-01 from the email text. Reviewer must check every entry against its email and fix anything wrong before trusting the accuracy numbers. Entries with a _note are judgment calls.",
+  "email_01.txt": {
+    "_subject": "New order: bearings for delivery on 12 October",
+    "customer": "Kaveri Pumps",
+    "intent": "order",
+    "secondary_intents": [],
+    "order_id": null,
+    "line_items": [
+      {"sku": "MS-BRG0210", "quantity": 24, "description": "Deep Groove Ball Bearing 6305"},
+      {"sku": "MS-BRG0110", "quantity": 8, "description": "Tapered Roller Bearing 6208"}
+    ],
+    "requested_date": "2026-10-12",
+    "urgency": "normal"
+  },
+  "email_03.txt": {
+    "_subject": "New order for stainless steel check valves",
+    "customer": "Malabar Marine Services",
+    "intent": "order",
+    "secondary_intents": [],
+    "order_id": null,
+    "line_items": [
+      {"sku": "MS-VLV0280", "quantity": 4, "description": "4-inch Stainless Steel Check Valve"}
+    ],
+    "requested_date": "2026-10-29",
+    "urgency": "normal"
+  },
+  "email_05.txt": {
+    "_subject": "Order for PVC flanges and ball valves",
+    "customer": "Himalaya Polymers",
+    "intent": "order",
+    "secondary_intents": [],
+    "order_id": null,
+    "line_items": [
+      {"sku": null, "quantity": 2, "description": "one-inch PVC flanges (two dozen, so quantity 2, unit dozen)"},
+      {"sku": null, "quantity": 6, "description": "three-inch PVC ball valves"}
+    ],
+    "requested_date": "2026-11-02",
+    "urgency": "normal",
+    "_note": "'two dozen' is labelled 2 (unit dozen) per the schema rule; a model that returns 24 will be marked wrong."
+  },
+  "email_06.txt": {
+    "_subject": "Safety stock for the shutdown crew",
+    "customer": "Vindhya Cement Works",
+    "intent": "order",
+    "secondary_intents": [],
+    "order_id": null,
+    "line_items": [
+      {"sku": null, "quantity": 18, "description": "heavy-duty face shields"},
+      {"sku": null, "quantity": 12, "description": "standard safety boots (pairs)"}
+    ],
+    "requested_date": "2026-11-10",
+    "urgency": "normal",
+    "_note": "Urgency is a judgment call: a deadline and a shutdown crew, but no explicit urgent wording."
+  },
+  "email_08.txt": {
+    "_subject": "Revised delivery date needed for MS-10405",
+    "customer": "Deccan Steel Works",
+    "intent": "status",
+    "secondary_intents": [],
+    "order_id": "MS-10405",
+    "line_items": [],
+    "requested_date": null,
+    "urgency": "normal",
+    "_note": "Status vs complaint is arguable (late order, but the sender asks questions). The washers are only identification of the order, not an order/return line, so line_items is empty. 19 September is the old promised date, not a requested date."
+  },
+  "email_11.txt": {
+    "_subject": "Delivery update for our late September order",
+    "customer": "Nilgiri Machinery",
+    "intent": "status",
+    "secondary_intents": [],
+    "order_id": null,
+    "line_items": [],
+    "requested_date": null,
+    "urgency": "normal"
+  },
+  "email_13.txt": {
+    "_subject": "MS-10371 overdue since 16 September",
+    "customer": "Eastern Rail Components",
+    "intent": "complaint",
+    "secondary_intents": ["status"],
+    "order_id": "MS-10371",
+    "line_items": [],
+    "requested_date": null,
+    "urgency": "high",
+    "_note": "Complaint (overdue, already rescheduled once) plus a status request; priority rule makes complaint primary. 'Confirm by tomorrow' is a reply deadline, not a delivery date, so requested_date is null."
+  },
+  "email_15.txt": {
+    "_subject": "Damaged elbows received against MS-10381",
+    "customer": "Rajputana Textiles",
+    "intent": "complaint",
+    "secondary_intents": [],
+    "order_id": "MS-10381",
+    "line_items": [],
+    "requested_date": null,
+    "urgency": "normal",
+    "_note": "Boundary case: replacement of 3 x MS-FIT0130 is requested, but line_items is defined as order/return lines only, so it is empty. A model that lists the 3 elbows is arguably reasonable."
+  },
+  "email_17.txt": {
+    "_subject": "Return request for opened torque wrench - MS-10381",
+    "customer": "Rajputana Textiles",
+    "intent": "return",
+    "secondary_intents": [],
+    "order_id": "MS-10381",
+    "line_items": [
+      {"sku": "MS-TLS0270", "quantity": 1, "description": "Torque Wrench - Professional"}
+    ],
+    "requested_date": null,
+    "urgency": "low",
+    "_note": "Quantity 1 is inferred from 'the wrench' (singular); no number is written. Urgency low: no deadline, relaxed tone."
+  },
+  "email_19.txt": {
+    "_subject": "Return request for paint thinner in transit - MS-10468",
+    "customer": "Nilgiri Machinery",
+    "intent": "return",
+    "secondary_intents": [],
+    "order_id": "MS-10468",
+    "line_items": [
+      {"sku": "MS-CHM0180", "quantity": 25, "description": "Paint Thinner 20 L"}
+    ],
+    "requested_date": null,
+    "urgency": "normal",
+    "_note": "Only the returned thinner is listed. The 3 x MS-ELC0230 MCBs are kept, so they are not a return line; a model that lists them will be marked wrong."
+  },
+  "email_21.txt": {
+    "_subject": "Vest delivery still pending + add 12 face shields",
+    "customer": "Eastern Rail Components",
+    "intent": "complaint",
+    "secondary_intents": ["order", "status"],
+    "order_id": "MS-10371",
+    "line_items": [
+      {"sku": null, "quantity": 12, "description": "heavy-duty face shields"}
+    ],
+    "requested_date": null,
+    "urgency": "high",
+    "_note": "Three intents. Complaint is primary by the priority rule (dispatch desk promised two callbacks and did not call). A model choosing status or order as primary is a rule-interpretation difference. The vests belong to the pending order, so they are not listed."
+  },
+  "email_22.txt": {
+    "_subject": "POD needed / screwdriver case cracked / new reqmt",
+    "customer": "Sahyadri Auto Parts",
+    "intent": "complaint",
+    "secondary_intents": ["order", "other"],
+    "order_id": "MS-10049",
+    "line_items": [
+      {"sku": null, "quantity": 6, "description": "industrial Allen key sets"},
+      {"sku": null, "quantity": 2, "description": "professional bench vices"}
+    ],
+    "requested_date": null,
+    "urgency": "normal",
+    "_note": "The POD request is labelled 'other' (a records request); 'status' is arguable. The replacement screwdriver-set case is a complaint remedy, not an order line."
+  },
+  "email_25.txt": {
+    "_subject": "Warranty coverage for 415 V motor starter",
+    "customer": "Kaveri Pumps",
+    "intent": "other",
+    "secondary_intents": [],
+    "order_id": null,
+    "line_items": [],
+    "requested_date": null,
+    "urgency": "low"
+  },
+  "email_27.txt": {
+    "_subject": "Please cancel MS-10139 in full",
+    "customer": "Punjab Agro Tools",
+    "intent": "other",
+    "secondary_intents": [],
+    "order_id": "MS-10139",
+    "line_items": [],
+    "requested_date": null,
+    "urgency": "normal",
+    "_note": "Cancellation is 'other'. Line items are empty because the line is not a new order or a return; a model that lists the 25 valves is arguably reasonable."
+  },
+  "email_29.txt": {
+    "_subject": "MS-10405 update pls",
+    "customer": "Deccan Steel Works",
+    "intent": "status",
+    "secondary_intents": [],
+    "order_id": "MS-10405",
+    "line_items": [],
+    "requested_date": null,
+    "urgency": "high",
+    "_note": "Hinglish: 'when will the washers arrive, give the actual dispatch date, needed on the line'. 'Line pe chahiye' means the production line needs them, so urgency is high."
+  }
+}
