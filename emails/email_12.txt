@@ -1,0 +1,11 @@
+From: Nilesh Pawar <nilesh.pawar@deccansteelworks.example>
+Customer: Deccan Steel Works
+Date: 2026-10-05
+Subject: Pls check our mid-September order
+
+Dear Team,
+
+Can you check the order Deccan Steel Works placed around mid-September? Nothing has come into stores yet. Pls confirm whether it is still pending dispatch or already with the transporter.
+
+Regards,
+Nilesh

@@ -1,0 +1,10 @@
+From: Anita Kulkarni <anita.kulkarni@kaveripumps.example>
+Customer: Kaveri Pumps
+Date: 2026-10-05
+Subject: New order: bearings for delivery on 12 October
+
+Dear Meridian team,
+
+Please book 24 units of MS-BRG0210 (Deep Groove Ball Bearing 6305) and 8 units of MS-BRG0110 (Tapered Roller Bearing 6208). Requested delivery date is 2026-10-12 at our stores.
+
+Kindly confirm availability and send the proforma invoice.

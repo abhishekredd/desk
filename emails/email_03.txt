@@ -1,0 +1,11 @@
+From: Fathima Nair <fathima.nair@malabarmarineservices.example>
+Customer: Malabar Marine Services
+Date: 2026-10-21
+Subject: New order for stainless steel check valves
+
+Dear Sales,
+
+Please book 4 units of MS-VLV0280, 4-inch Stainless Steel Check Valve, for delivery on 2026-10-29. Please confirm the delivery date before we schedule our fitter.
+
+Regards,
+Fathima

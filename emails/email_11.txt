@@ -1,0 +1,11 @@
+From: Meera Krishnan <meera.krishnan@nilgirimachinery.example>
+Customer: Nilgiri Machinery
+Date: 2026-10-02
+Subject: Delivery update for our late September order
+
+Hi Meridian team,
+
+Could you check the status of the order Nilgiri Machinery placed in the last week of September? Our stores team is planning next week's receipts. Please let me know if it has been dispatched and when we should expect it.
+
+Thanks,
+Meera

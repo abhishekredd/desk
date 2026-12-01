@@ -1,0 +1,11 @@
+From: Rakesh Mehta <rakesh.mehta@apexindustries.example>
+Customer: Apex Industries
+Date: 2026-10-13
+Subject: Please book motor starters and push buttons
+
+Hi,
+
+Please place a fresh order for 6 x MS-ELC0110 (Motor Starter 415V) and 30 x MS-ELC0100 (Push Button 415V). We need both lines delivered on 2026-10-20. Please let me know today if either line is short so I can plan the panel work.
+
+Thanks,
+Rakesh

@@ -1,0 +1,11 @@
+From: Jignesh Desai <jignesh.desai@deccansteelworks.example>
+Customer: Deccan Steel Works
+Date: 2026-10-01
+Subject: Revised delivery date needed for MS-10405
+
+Dear team,
+
+Could you check MS-10405 for the M8 zinc-plated flat washers? The promised date was 19 September and our stores team is still waiting. Has it been dispatched? If yes, please share the transporter and consignment number. If not, please confirm a revised delivery date.
+
+Regards,
+Jignesh

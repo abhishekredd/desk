@@ -1,0 +1,201 @@
+sku,name,category,unit_price,stock,specs
+MS-VLV0100,3-inch Cast Iron Ball Valve,Valves,4030,85,Material: Cast Iron; Size: 3-inch; Rating: PN40; End connection: Flanged
+MS-VLV0110,3-inch Brass Ball Valve,Valves,2880,366,Material: Brass; Size: 3-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0120,1/2-inch Brass Globe Valve,Valves,780,41,Material: Brass; Size: 1/2-inch; Rating: PN25; End connection: Flanged
+MS-VLV0130,2-inch PVC Gate Valve,Valves,1100,622,Material: PVC; Size: 2-inch; Rating: PN40; End connection: Flanged
+MS-VLV0140,1/2-inch PVC Ball Valve,Valves,270,587,Material: PVC; Size: 1/2-inch; Rating: PN25; End connection: Flanged
+MS-VLV0150,1-inch Stainless Steel Check Valve,Valves,1760,0,Material: Stainless Steel; Size: 1-inch; Rating: PN25; End connection: Flanged
+MS-VLV0160,3-inch Brass Gate Valve,Valves,3520,622,Material: Brass; Size: 3-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0170,4-inch Cast Iron Check Valve,Valves,5040,245,Material: Cast Iron; Size: 4-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0180,1-inch Brass Check Valve,Valves,800,27,Material: Brass; Size: 1-inch; Rating: PN16; End connection: Flanged
+MS-VLV0190,1-inch Cast Iron Check Valve,Valves,1120,92,Material: Cast Iron; Size: 1-inch; Rating: PN25; End connection: BSP threaded
+MS-VLV0200,2-inch Brass Ball Valve,Valves,1875,744,Material: Brass; Size: 2-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0210,4-inch Cast Iron Globe Valve,Valves,8190,666,Material: Cast Iron; Size: 4-inch; Rating: PN40; End connection: Flanged
+MS-VLV0220,4-inch Brass Gate Valve,Valves,4950,80,Material: Brass; Size: 4-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0230,2-inch Brass Globe Valve,Valves,2600,254,Material: Brass; Size: 2-inch; Rating: PN25; End connection: BSP threaded
+MS-VLV0240,2-inch Cast Iron Gate Valve,Valves,3080,89,Material: Cast Iron; Size: 2-inch; Rating: PN40; End connection: Flanged
+MS-VLV0250,1-inch Cast Iron Ball Valve,Valves,1260,0,Material: Cast Iron; Size: 1-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0260,2-inch Stainless Steel Ball Valve,Valves,3960,358,Material: Stainless Steel; Size: 2-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0270,1-inch Cast Iron Gate Valve,Valves,1540,92,Material: Cast Iron; Size: 1-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0280,4-inch Stainless Steel Check Valve,Valves,7920,546,Material: Stainless Steel; Size: 4-inch; Rating: PN25; End connection: BSP threaded
+MS-VLV0290,1-inch PVC Globe Valve,Valves,650,263,Material: PVC; Size: 1-inch; Rating: PN16; End connection: Flanged
+MS-VLV0300,4-inch Stainless Steel Globe Valve,Valves,12870,305,Material: Stainless Steel; Size: 4-inch; Rating: PN16; End connection: Flanged
+MS-VLV0310,3-inch Stainless Steel Gate Valve,Valves,7745,705,Material: Stainless Steel; Size: 3-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0320,4-inch Brass Check Valve,Valves,3600,517,Material: Brass; Size: 4-inch; Rating: PN40; End connection: Flanged
+MS-VLV0330,1/2-inch Stainless Steel Globe Valve,Valves,1715,239,Material: Stainless Steel; Size: 1/2-inch; Rating: PN40; End connection: Flanged
+MS-VLV0340,4-inch PVC Gate Valve,Valves,2475,572,Material: PVC; Size: 4-inch; Rating: PN25; End connection: Flanged
+MS-VLV0350,1-inch Cast Iron Globe Valve,Valves,1820,155,Material: Cast Iron; Size: 1-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0360,1/2-inch PVC Gate Valve,Valves,330,760,Material: PVC; Size: 1/2-inch; Rating: PN25; End connection: Flanged
+MS-VLV0370,3-inch Brass Check Valve,Valves,2560,0,Material: Brass; Size: 3-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0380,1-inch PVC Gate Valve,Valves,550,610,Material: PVC; Size: 1-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0390,1/2-inch Stainless Steel Ball Valve,Valves,1190,504,Material: Stainless Steel; Size: 1/2-inch; Rating: PN25; End connection: Flanged
+MS-VLV0400,1-inch Stainless Steel Gate Valve,Valves,2420,268,Material: Stainless Steel; Size: 1-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0410,3-inch PVC Ball Valve,Valves,1440,504,Material: PVC; Size: 3-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0420,2-inch PVC Ball Valve,Valves,900,436,Material: PVC; Size: 2-inch; Rating: PN40; End connection: Flanged
+MS-VLV0430,4-inch Stainless Steel Ball Valve,Valves,8910,214,Material: Stainless Steel; Size: 4-inch; Rating: PN40; End connection: Flanged
+MS-VLV0440,4-inch Stainless Steel Gate Valve,Valves,10890,116,Material: Stainless Steel; Size: 4-inch; Rating: PN25; End connection: BSP threaded
+MS-VLV0450,2-inch Cast Iron Ball Valve,Valves,2520,119,Material: Cast Iron; Size: 2-inch; Rating: PN25; End connection: Flanged
+MS-VLV0460,2-inch PVC Check Valve,Valves,800,694,Material: PVC; Size: 2-inch; Rating: PN40; End connection: Flanged
+MS-VLV0470,3-inch Cast Iron Check Valve,Valves,3585,461,Material: Cast Iron; Size: 3-inch; Rating: PN40; End connection: BSP threaded
+MS-VLV0480,1-inch Brass Globe Valve,Valves,1300,382,Material: Brass; Size: 1-inch; Rating: PN16; End connection: BSP threaded
+MS-VLV0490,2-inch Cast Iron Globe Valve,Valves,3640,453,Material: Cast Iron; Size: 2-inch; Rating: PN16; End connection: Flanged
+MS-FIT0100,1/2-inch SS304 Reducer,Pipes & Fittings,140,791,Material: SS304; Size: 1/2-inch; Thread: BSP
+MS-FIT0110,3-inch PVC Reducer,Pipes & Fittings,155,262,Material: PVC; Size: 3-inch; Thread: BSP
+MS-FIT0120,1-inch HDPE Flange,Pipes & Fittings,180,190,Material: HDPE; Size: 1-inch; Thread: BSP
+MS-FIT0130,2-inch SS304 90-degree Elbow,Pipes & Fittings,660,436,Material: SS304; Size: 2-inch; Thread: BSP
+MS-FIT0140,2-inch SS304 Flange,Pipes & Fittings,1650,517,Material: SS304; Size: 2-inch; Thread: BSP
+MS-FIT0150,3-inch GI Flange,Pipes & Fittings,1050,512,Material: GI; Size: 3-inch; Thread: BSP
+MS-FIT0160,2-inch GI Flange,Pipes & Fittings,660,238,Material: GI; Size: 2-inch; Thread: BSP
+MS-FIT0170,1/2-inch HDPE 90-degree Elbow,Pipes & Fittings,35,430,Material: HDPE; Size: 1/2-inch; Thread: BSP
+MS-FIT0180,3-inch SS304 90-degree Elbow,Pipes & Fittings,1050,80,Material: SS304; Size: 3-inch; Thread: BSP
+MS-FIT0190,3-inch GI Reducer,Pipes & Fittings,385,188,Material: GI; Size: 3-inch; Thread: BSP
+MS-FIT0200,3-inch PVC Coupling,Pipes & Fittings,110,0,Material: PVC; Size: 3-inch; Thread: BSP
+MS-FIT0210,1-inch HDPE 90-degree Elbow,Pipes & Fittings,70,22,Material: HDPE; Size: 1-inch; Thread: BSP
+MS-FIT0220,3-inch HDPE Equal Tee,Pipes & Fittings,335,419,Material: HDPE; Size: 3-inch; Thread: BSP
+MS-FIT0230,1/2-inch PVC Equal Tee,Pipes & Fittings,30,291,Material: PVC; Size: 1/2-inch; Thread: BSP
+MS-FIT0240,1-inch PVC Flange,Pipes & Fittings,120,485,Material: PVC; Size: 1-inch; Thread: BSP
+MS-FIT0250,1/2-inch SS304 Nipple,Pipes & Fittings,90,312,Material: SS304; Size: 1/2-inch; Thread: BSP
+MS-FIT0260,1-inch PVC Reducer,Pipes & Fittings,45,453,Material: PVC; Size: 1-inch; Thread: BSP
+MS-FIT0270,1-inch GI Equal Tee,Pipes & Fittings,160,733,Material: GI; Size: 1-inch; Thread: BSP
+MS-FIT0280,2-inch SS304 Reducer,Pipes & Fittings,605,768,Material: SS304; Size: 2-inch; Thread: BSP
+MS-FIT0290,3-inch SS304 Equal Tee,Pipes & Fittings,1400,589,Material: SS304; Size: 3-inch; Thread: BSP
+MS-FIT0300,3-inch GI Coupling,Pipes & Fittings,280,697,Material: GI; Size: 3-inch; Thread: BSP
+MS-FIT0310,2-inch HDPE Flange,Pipes & Fittings,395,755,Material: HDPE; Size: 2-inch; Thread: BSP
+MS-FIT0320,2-inch PVC Flange,Pipes & Fittings,265,518,Material: PVC; Size: 2-inch; Thread: BSP
+MS-FIT0330,1-inch PVC 90-degree Elbow,Pipes & Fittings,50,178,Material: PVC; Size: 1-inch; Thread: BSP
+MS-FIT0340,1/2-inch PVC Reducer,Pipes & Fittings,20,214,Material: PVC; Size: 1/2-inch; Thread: BSP
+MS-FIT0350,2-inch SS304 Nipple,Pipes & Fittings,385,323,Material: SS304; Size: 2-inch; Thread: BSP
+MS-FIT0360,1/2-inch PVC Flange,Pipes & Fittings,60,242,Material: PVC; Size: 1/2-inch; Thread: BSP
+MS-FIT0370,1/2-inch HDPE Flange,Pipes & Fittings,90,79,Material: HDPE; Size: 1/2-inch; Thread: BSP
+MS-FIT0380,1-inch GI 90-degree Elbow,Pipes & Fittings,120,613,Material: GI; Size: 1-inch; Thread: BSP
+MS-FIT0390,3-inch PVC 90-degree Elbow,Pipes & Fittings,170,773,Material: PVC; Size: 3-inch; Thread: BSP
+MS-FST0100,M16 SS304 Anchor Bolt (pack of 50),Fasteners,5710,264,Material: SS304; Thread: M16; Class 8.8
+MS-FST0110,M10 SS304 Hex Bolt (pack of 100),Fasteners,1620,291,Material: SS304; Thread: M10; Class 8.8
+MS-FST0120,M6 SS316 Flat Washer (pack of 100),Fasteners,270,425,Material: SS316; Thread: M6; Class 8.8
+MS-FST0130,M12 SS316 Threaded Stud (pack of 50),Fasteners,3495,154,Material: SS316; Thread: M12; Class 8.8
+MS-FST0140,M8 SS304 Hex Bolt (pack of 100),Fasteners,1080,707,Material: SS304; Thread: M8; Class 8.8
+MS-FST0150,M16 SS316 Anchor Bolt (pack of 50),Fasteners,7615,680,Material: SS316; Thread: M16; Class 8.8
+MS-FST0160,M8 Zinc-plated MS Anchor Bolt (pack of 50),Fasteners,700,327,Material: Zinc-plated MS; Thread: M8; Class 8.8
+MS-FST0170,M16 Zinc-plated MS Anchor Bolt (pack of 50),Fasteners,2380,488,Material: Zinc-plated MS; Thread: M16; Class 8.8
+MS-FST0180,M10 SS304 Anchor Bolt (pack of 50),Fasteners,2520,343,Material: SS304; Thread: M10; Class 8.8
+MS-FST0190,M6 SS304 Hex Nut (pack of 100),Fasteners,370,789,Material: SS304; Thread: M6; Class 8.8
+MS-FST0200,M8 SS316 Threaded Stud (pack of 50),Fasteners,1665,94,Material: SS316; Thread: M8; Class 8.8
+MS-FST0210,M6 SS304 Anchor Bolt (pack of 50),Fasteners,1175,29,Material: SS304; Thread: M6; Class 8.8
+MS-FST0220,M6 SS316 Hex Bolt (pack of 100),Fasteners,1010,489,Material: SS316; Thread: M6; Class 8.8
+MS-FST0230,M12 SS304 Hex Nut (pack of 100),Fasteners,1110,656,Material: SS304; Thread: M12; Class 8.8
+MS-FST0240,M12 SS304 Hex Bolt (pack of 100),Fasteners,2270,596,Material: SS304; Thread: M12; Class 8.8
+MS-FST0250,M6 Zinc-plated MS Threaded Stud (pack of 50),Fasteners,365,122,Material: Zinc-plated MS; Thread: M6; Class 8.8
+MS-FST0260,M6 Zinc-plated MS Flat Washer (pack of 100),Fasteners,85,95,Material: Zinc-plated MS; Thread: M6; Class 8.8
+MS-FST0270,M8 SS304 Socket Head Screw (pack of 100),Fasteners,1440,570,Material: SS304; Thread: M8; Class 8.8
+MS-FST0280,M6 Zinc-plated MS Hex Nut (pack of 100),Fasteners,155,238,Material: Zinc-plated MS; Thread: M6; Class 8.8
+MS-FST0290,M8 Zinc-plated MS Flat Washer (pack of 100),Fasteners,120,538,Material: Zinc-plated MS; Thread: M8; Class 8.8
+MS-FST0300,M6 SS304 Hex Bolt (pack of 100),Fasteners,755,291,Material: SS304; Thread: M6; Class 8.8
+MS-FST0310,M10 Zinc-plated MS Threaded Stud (pack of 50),Fasteners,780,155,Material: Zinc-plated MS; Thread: M10; Class 8.8
+MS-FST0320,M12 SS304 Socket Head Screw (pack of 100),Fasteners,3025,0,Material: SS304; Thread: M12; Class 8.8
+MS-FST0330,M8 SS304 Anchor Bolt (pack of 50),Fasteners,1680,90,Material: SS304; Thread: M8; Class 8.8
+MS-FST0340,M10 SS316 Threaded Stud (pack of 50),Fasteners,2495,270,Material: SS316; Thread: M10; Class 8.8
+MS-FST0350,M12 Zinc-plated MS Flat Washer (pack of 100),Fasteners,250,398,Material: Zinc-plated MS; Thread: M12; Class 8.8
+MS-FST0360,M8 SS316 Hex Nut (pack of 100),Fasteners,705,311,Material: SS316; Thread: M8; Class 8.8
+MS-FST0370,M10 SS316 Flat Washer (pack of 100),Fasteners,575,181,Material: SS316; Thread: M10; Class 8.8
+MS-FST0380,M6 Zinc-plated MS Socket Head Screw (pack of 100),Fasteners,420,468,Material: Zinc-plated MS; Thread: M6; Class 8.8
+MS-FST0390,M6 SS304 Threaded Stud (pack of 50),Fasteners,875,0,Material: SS304; Thread: M6; Class 8.8
+MS-BRG0100,Thrust Ball Bearing 6305,Bearings,1440,639,Series: 6305; Seals: 2RS; Material: Chrome steel
+MS-BRG0110,Tapered Roller Bearing 6208,Bearings,2240,235,Series: 6208; Seals: 2RS; Material: Chrome steel
+MS-BRG0120,Thrust Ball Bearing 6204,Bearings,840,754,Series: 6204; Seals: 2RS; Material: Chrome steel
+MS-BRG0130,Needle Roller Bearing 6204,Bearings,700,371,Series: 6204; Seals: 2RS; Material: Chrome steel
+MS-BRG0140,Thrust Ball Bearing 6206,Bearings,1200,228,Series: 6206; Seals: 2RS; Material: Chrome steel
+MS-BRG0150,Pillow Block Bearing 6305,Bearings,2880,723,Series: 6305; Seals: 2RS; Material: Chrome steel
+MS-BRG0160,Deep Groove Ball Bearing 6202,Bearings,350,669,Series: 6202; Seals: 2RS; Material: Chrome steel
+MS-BRG0170,Thrust Ball Bearing 6208,Bearings,1680,0,Series: 6208; Seals: 2RS; Material: Chrome steel
+MS-BRG0180,Pillow Block Bearing 6308,Bearings,4800,537,Series: 6308; Seals: 2RS; Material: Chrome steel
+MS-BRG0190,Needle Roller Bearing 6305,Bearings,1200,520,Series: 6305; Seals: 2RS; Material: Chrome steel
+MS-BRG0200,Deep Groove Ball Bearing 6208,Bearings,980,277,Series: 6208; Seals: 2RS; Material: Chrome steel
+MS-BRG0210,Deep Groove Ball Bearing 6305,Bearings,840,72,Series: 6305; Seals: 2RS; Material: Chrome steel
+MS-BRG0220,Tapered Roller Bearing 6206,Bearings,1600,114,Series: 6206; Seals: 2RS; Material: Chrome steel
+MS-BRG0230,Needle Roller Bearing 6208,Bearings,1400,669,Series: 6208; Seals: 2RS; Material: Chrome steel
+MS-BRG0240,Needle Roller Bearing 6202,Bearings,500,453,Series: 6202; Seals: 2RS; Material: Chrome steel
+MS-BRG0250,Tapered Roller Bearing 6308,Bearings,3200,303,Series: 6308; Seals: 2RS; Material: Chrome steel
+MS-BRG0260,Needle Roller Bearing 6308,Bearings,2000,65,Series: 6308; Seals: 2RS; Material: Chrome steel
+MS-BRG0270,Deep Groove Ball Bearing 6206,Bearings,700,0,Series: 6206; Seals: 2RS; Material: Chrome steel
+MS-BRG0280,Thrust Ball Bearing 6202,Bearings,600,361,Series: 6202; Seals: 2RS; Material: Chrome steel
+MS-BRG0290,Pillow Block Bearing 6206,Bearings,2400,153,Series: 6206; Seals: 2RS; Material: Chrome steel
+MS-SAF0100,Half-mask Respirator - Standard,Safety Gear,1400,0,Grade: Standard; Standard: IS certified
+MS-SAF0110,Nitrile Gloves (pair) - Heavy-duty,Safety Gear,225,718,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0120,Ear Muffs - Standard,Safety Gear,480,275,Grade: Standard; Standard: IS certified
+MS-SAF0130,High-visibility Vest - Heavy-duty,Safety Gear,415,702,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0140,Hard Hat - Standard,Safety Gear,350,125,Grade: Standard; Standard: IS certified
+MS-SAF0150,Hard Hat - Heavy-duty,Safety Gear,560,0,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0160,Full-body Harness - Heavy-duty,Safety Gear,5120,593,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0170,Safety Boots (pair) - Heavy-duty,Safety Gear,3520,436,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0180,Safety Goggles - Standard,Safety Gear,220,655,Grade: Standard; Standard: IS certified
+MS-SAF0190,Face Shield - Heavy-duty,Safety Gear,530,787,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0200,Ear Muffs - Heavy-duty,Safety Gear,770,178,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0210,Face Shield - Standard,Safety Gear,330,262,Grade: Standard; Standard: IS certified
+MS-SAF0220,High-visibility Vest - Standard,Safety Gear,260,186,Grade: Standard; Standard: IS certified
+MS-SAF0230,Safety Goggles - Heavy-duty,Safety Gear,350,201,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0240,Full-body Harness - Standard,Safety Gear,3200,442,Grade: Standard; Standard: IS certified
+MS-SAF0250,Half-mask Respirator - Heavy-duty,Safety Gear,2240,45,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0260,Cut-resistant Gloves (pair) - Heavy-duty,Safety Gear,610,0,Grade: Heavy-duty; Standard: IS certified
+MS-SAF0270,Safety Boots (pair) - Standard,Safety Gear,2200,0,Grade: Standard; Standard: IS certified
+MS-SAF0280,Nitrile Gloves (pair) - Standard,Safety Gear,140,360,Grade: Standard; Standard: IS certified
+MS-SAF0290,Cut-resistant Gloves (pair) - Standard,Safety Gear,380,441,Grade: Standard; Standard: IS certified
+MS-TLS0100,Ball-peen Hammer - Industrial,Hand Tools,975,356,Class: Industrial; Warranty: see warranty policy
+MS-TLS0110,Screwdriver Set - Professional,Hand Tools,900,305,Class: Professional; Warranty: see warranty policy
+MS-TLS0120,Pipe Wrench - Industrial,Hand Tools,2250,91,Class: Industrial; Warranty: see warranty policy
+MS-TLS0130,Torque Wrench - Industrial,Hand Tools,6300,305,Class: Industrial; Warranty: see warranty policy
+MS-TLS0140,Bench Vice - Professional,Hand Tools,3800,379,Class: Professional; Warranty: see warranty policy
+MS-TLS0150,Bench Vice - Industrial,Hand Tools,5700,676,Class: Industrial; Warranty: see warranty policy
+MS-TLS0160,Combination Spanner Set - Professional,Hand Tools,1800,541,Class: Professional; Warranty: see warranty policy
+MS-TLS0170,Digital Multimeter - Industrial,Hand Tools,3600,429,Class: Industrial; Warranty: see warranty policy
+MS-TLS0180,Vernier Caliper - Professional,Hand Tools,1600,0,Class: Professional; Warranty: see warranty policy
+MS-TLS0190,Allen Key Set - Industrial,Hand Tools,675,569,Class: Industrial; Warranty: see warranty policy
+MS-TLS0200,Hacksaw Frame - Industrial,Hand Tools,600,359,Class: Industrial; Warranty: see warranty policy
+MS-TLS0210,Vernier Caliper - Industrial,Hand Tools,2400,48,Class: Industrial; Warranty: see warranty policy
+MS-TLS0220,Pipe Wrench - Professional,Hand Tools,1500,138,Class: Professional; Warranty: see warranty policy
+MS-TLS0230,Ball-peen Hammer - Professional,Hand Tools,650,287,Class: Professional; Warranty: see warranty policy
+MS-TLS0240,Combination Spanner Set - Industrial,Hand Tools,2700,202,Class: Industrial; Warranty: see warranty policy
+MS-TLS0250,Digital Multimeter - Professional,Hand Tools,2400,614,Class: Professional; Warranty: see warranty policy
+MS-TLS0260,Hacksaw Frame - Professional,Hand Tools,400,291,Class: Professional; Warranty: see warranty policy
+MS-TLS0270,Torque Wrench - Professional,Hand Tools,4200,59,Class: Professional; Warranty: see warranty policy
+MS-TLS0280,Allen Key Set - Professional,Hand Tools,450,0,Class: Professional; Warranty: see warranty policy
+MS-TLS0290,Screwdriver Set - Industrial,Hand Tools,1350,630,Class: Industrial; Warranty: see warranty policy
+MS-ELC0100,Push Button 415V,Electrical,250,757,Voltage: 415V; IP rating: IP54
+MS-ELC0110,Motor Starter 415V,Electrical,7280,327,Voltage: 415V; IP rating: IP54
+MS-ELC0120,Motor Starter 230V,Electrical,5200,0,Voltage: 230V; IP rating: IP54
+MS-ELC0130,Limit Switch 415V,Electrical,1330,336,Voltage: 415V; IP rating: IP54
+MS-ELC0140,MCB 415V,Electrical,630,702,Voltage: 415V; IP rating: IP54
+MS-ELC0150,Terminal Block (pack of 50) 230V,Electrical,900,438,Voltage: 230V; IP rating: IP54
+MS-ELC0160,Relay 415V,Electrical,910,354,Voltage: 415V; IP rating: IP54
+MS-ELC0170,Cable Gland (pack of 20) 415V,Electrical,980,432,Voltage: 415V; IP rating: IP54
+MS-ELC0180,Control Cable (100 m) 230V,Electrical,4200,733,Voltage: 230V; IP rating: IP54
+MS-ELC0190,Contactor 230V,Electrical,1800,322,Voltage: 230V; IP rating: IP54
+MS-ELC0200,Cable Gland (pack of 20) 230V,Electrical,700,587,Voltage: 230V; IP rating: IP54
+MS-ELC0210,Proximity Sensor 415V,Electrical,2940,150,Voltage: 415V; IP rating: IP54
+MS-ELC0220,Push Button 230V,Electrical,180,0,Voltage: 230V; IP rating: IP54
+MS-ELC0230,MCB 230V,Electrical,450,450,Voltage: 230V; IP rating: IP54
+MS-ELC0240,Terminal Block (pack of 50) 415V,Electrical,1260,700,Voltage: 415V; IP rating: IP54
+MS-ELC0250,Relay 230V,Electrical,650,408,Voltage: 230V; IP rating: IP54
+MS-ELC0260,Proximity Sensor 230V,Electrical,2100,713,Voltage: 230V; IP rating: IP54
+MS-ELC0270,Control Cable (100 m) 415V,Electrical,5880,786,Voltage: 415V; IP rating: IP54
+MS-ELC0280,Contactor 415V,Electrical,2520,198,Voltage: 415V; IP rating: IP54
+MS-ELC0290,Limit Switch 230V,Electrical,950,0,Voltage: 230V; IP rating: IP54
+MS-CHM0100,Contact Cleaner 5 L,Chemicals,700,310,Pack: 5 L; Hazardous: yes - Class 2.1 (flammable aerosol)
+MS-CHM0110,Epoxy Adhesive 20 L,Chemicals,3740,547,Pack: 20 L; Hazardous: yes - Class 9 (misc. hazardous)
+MS-CHM0120,Rust Remover 5 L,Chemicals,1300,699,Pack: 5 L; Hazardous: yes - Class 8 (corrosive)
+MS-CHM0130,Industrial Degreaser 5 L,Chemicals,2800,668,Pack: 5 L; Hazardous: yes - Class 3 (flammable liquid)
+MS-CHM0140,Contact Cleaner 20 L,Chemicals,2380,0,Pack: 20 L; Hazardous: yes - Class 2.1 (flammable aerosol)
+MS-CHM0150,Lithium Grease 5 L,Chemicals,900,363,Pack: 5 L; Hazardous: no
+MS-CHM0160,Thread Sealant 20 L,Chemicals,1190,115,Pack: 20 L; Hazardous: no
+MS-CHM0170,Solvent Cleaner 5 L,Chemicals,1600,789,Pack: 5 L; Hazardous: yes - Class 3 (flammable liquid)
+MS-CHM0180,Paint Thinner 20 L,Chemicals,5100,260,Pack: 20 L; Hazardous: yes - Class 3 (flammable liquid)
+MS-CHM0190,Cutting Oil 20 L,Chemicals,8160,708,Pack: 20 L; Hazardous: no
+MS-CHM0200,Lithium Grease 20 L,Chemicals,3060,337,Pack: 20 L; Hazardous: no
+MS-CHM0210,Solvent Cleaner 20 L,Chemicals,5440,250,Pack: 20 L; Hazardous: yes - Class 3 (flammable liquid)
+MS-CHM0220,Epoxy Adhesive 5 L,Chemicals,1100,223,Pack: 5 L; Hazardous: yes - Class 9 (misc. hazardous)
+MS-CHM0230,Rust Remover 20 L,Chemicals,4420,170,Pack: 20 L; Hazardous: yes - Class 8 (corrosive)
+MS-CHM0240,Cutting Oil 5 L,Chemicals,2400,45,Pack: 5 L; Hazardous: no
+MS-CHM0250,Industrial Degreaser 20 L,Chemicals,9520,67,Pack: 20 L; Hazardous: yes - Class 3 (flammable liquid)
+MS-CHM0260,Hydraulic Oil 20 L,Chemicals,12240,270,Pack: 20 L; Hazardous: no
+MS-CHM0270,Thread Sealant 5 L,Chemicals,350,506,Pack: 5 L; Hazardous: no
+MS-CHM0280,Hydraulic Oil 5 L,Chemicals,3600,645,Pack: 5 L; Hazardous: no
+MS-CHM0290,Paint Thinner 5 L,Chemicals,1500,94,Pack: 5 L; Hazardous: yes - Class 3 (flammable liquid)

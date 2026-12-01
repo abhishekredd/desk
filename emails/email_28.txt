@@ -1,0 +1,6 @@
+From: Lakshmi Krishnan <lakshmi.krishnan@nilgirimachinery.example>
+Customer: Nilgiri Machinery
+Date: 2026-10-01
+Subject: Urgent cancellation request — part of MS-10468
+
+Hi Dispatch, please cancel only the 25 drums of 20 L paint thinner on MS-10468. Our shutdown has been called off. We still need the three 230 V MCBs, so please leave that line open. Tracking says in transit; can you check if the thinner can be recalled or tell us how to handle delivery if it can't? Please confirm before the truck reaches our gate.

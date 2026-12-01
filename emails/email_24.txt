@@ -1,0 +1,9 @@
+From: Pooja Desai <pooja.desai@gujaratchemicalworks.example>
+Customer: Gujarat Chemical Works
+Date: 2026-11-03
+Subject: Leaking oil can, debit note status and grease order
+
+Dear Meridian team,
+Following up on MS-10119. One of the 5 L hydraulic oil cans had oil around the cap at receipt and we kept it aside. Is the debit note request with accounts or still waiting for approval? We sent the photos to your sales desk and haven't even had an acknowledgement.
+
+While you check that, please book 4 pails of lithium grease, 20 L each. We need a sealed pack check before dispatch this time. Send the grease confirmation separately; please don't wait for the oil issue to close.

@@ -1,0 +1,13 @@
+From: Karthik Menon <karthik.menon@nilgirimachinery.example>
+Customer: Nilgiri Machinery
+Date: 2026-10-02
+Subject: Return request for paint thinner in transit – MS-10468
+
+Dear Meridian Logistics,
+
+The painting job has been cancelled, so we need to return all 25 units of MS-CHM0180 Paint Thinner 20 L from MS-10468. The shipment is showing as in transit. We still need the three MS-ELC0230 MCBs on the same order.
+
+Can you arrange for your carrier to return just the thinner without delivering it to us? If the two lines can't be separated in transit, please let our stores team know what to do at delivery. We won't open the tins or book a courier ourselves.
+
+Regards,
+Karthik Menon

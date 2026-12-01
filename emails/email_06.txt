@@ -1,0 +1,11 @@
+From: Manoj Sahu <manoj.sahu@vindhyacementworks.example>
+Customer: Vindhya Cement Works
+Date: 2026-11-03
+Subject: Safety stock for the shutdown crew
+
+Dear Meridian team,
+
+Please place an order for 18 heavy-duty face shields and twelve pairs of standard safety boots. We need them at the plant by 10 November for the shutdown crew. Let me know what boot sizes you have in stock so I can send you the size split.
+
+Regards,
+Manoj

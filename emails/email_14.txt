@@ -1,0 +1,13 @@
+From: Joel D'Souza <joel.dsouza@sagardredging.example>
+Customer: Sagar Dredging Co
+Date: 2026-10-01
+Subject: Wrong valve in shipment MS-10377
+
+Hi team,
+
+During our stores check for MS-10377, we found one MS-VLV0280 4-inch Stainless Steel Check Valve in the lot that should have contained 50 MS-VLV0430 4-inch Stainless Steel Ball Valves. The other 49 are correct.
+
+We've set the check valve aside. Please arrange pickup and confirm when you can send the missing ball valve. I can share photos of the carton label and valve marking.
+
+Thanks,
+Joel

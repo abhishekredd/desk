@@ -1,0 +1,14 @@
+From: Amol Jadhav <amol.jadhav@sahyadriautoparts.example>
+Customer: Sahyadri Auto Parts
+Date: 2026-10-08
+Subject: Invoice rate above catalog price – MS-10275
+
+Dear Accounts Team,
+
+While reconciling MS-10275, we noticed that the 25 units of MS-ELC0270 Control Cable (100 m) 415V were billed at ₹6,150 each before GST. Your catalog lists ₹5,880 per unit. That's a difference of ₹6,750 before GST for the line.
+
+Please check the rate applied and issue a corrected invoice or credit note if this was a billing error. We've kept the invoice on hold pending your reply.
+
+Regards,
+Amol Jadhav
+Accounts, Sahyadri Auto Parts

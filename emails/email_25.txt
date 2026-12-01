@@ -1,0 +1,9 @@
+From: Arvind Rao <arvind.rao@kaveripumps.example>
+Customer: Kaveri Pumps
+Date: 2026-10-09
+Subject: Warranty coverage for 415 V motor starter
+
+Dear Sales Team,
+We are updating our approved vendor records. What is the standard warranty period for your 415 V motor starter, and does it run from invoice date or commissioning? Please also clarify whether a warranty claim goes through Meridian or directly to the manufacturer, and what documents you normally need. This is a policy enquiry only; no order at this stage.
+Regards,
+Arvind

@@ -1,0 +1,11 @@
+From: Arindam Bose <arindam.bose@easternrailcomponents.example>
+Customer: Eastern Rail Components
+Date: 2026-10-06
+Subject: Dispatch update requested: MS-10371
+
+Dear Meridian,
+
+Please share the current status of MS-10371. The original delivery date was 16 September. Have the pipe wrenches and high-visibility vests gone out, or are they being held for the rest of the order? A line-wise dispatch update would help us plan for the next shift roster.
+
+Regards,
+Arindam

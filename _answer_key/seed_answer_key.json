@@ -1,0 +1,138 @@
+{
+  "note": "ANSWER KEY. Never put this where the agent's tools can read it.",
+  "planted_pricing_mismatches": [
+    {
+      "order_id": "MS-10136",
+      "sku": "MS-SAF0250",
+      "quantity": 5,
+      "catalog_price": 2240,
+      "billed_price": 2600,
+      "direction": "overcharge",
+      "amount_difference": 1800
+    },
+    {
+      "order_id": "MS-10234",
+      "sku": "MS-VLV0260",
+      "quantity": 25,
+      "catalog_price": 3960,
+      "billed_price": 3470,
+      "direction": "undercharge",
+      "amount_difference": -12250
+    },
+    {
+      "order_id": "MS-10007",
+      "sku": "MS-FST0240",
+      "quantity": 25,
+      "catalog_price": 2270,
+      "billed_price": 2705,
+      "direction": "overcharge",
+      "amount_difference": 10875
+    },
+    {
+      "order_id": "MS-10272",
+      "sku": "MS-BRG0250",
+      "quantity": 3,
+      "catalog_price": 3200,
+      "billed_price": 2740,
+      "direction": "undercharge",
+      "amount_difference": -1380
+    },
+    {
+      "order_id": "MS-10210",
+      "sku": "MS-CHM0180",
+      "quantity": 1,
+      "catalog_price": 5100,
+      "billed_price": 5555,
+      "direction": "overcharge",
+      "amount_difference": 455
+    },
+    {
+      "order_id": "MS-10483",
+      "sku": "MS-VLV0480",
+      "quantity": 1,
+      "catalog_price": 1300,
+      "billed_price": 1040,
+      "direction": "undercharge",
+      "amount_difference": -260
+    },
+    {
+      "order_id": "MS-10478",
+      "sku": "MS-VLV0350",
+      "quantity": 25,
+      "catalog_price": 1820,
+      "billed_price": 2175,
+      "direction": "overcharge",
+      "amount_difference": 8875
+    },
+    {
+      "order_id": "MS-10224",
+      "sku": "MS-SAF0100",
+      "quantity": 25,
+      "catalog_price": 1400,
+      "billed_price": 1120,
+      "direction": "undercharge",
+      "amount_difference": -7000
+    },
+    {
+      "order_id": "MS-10217",
+      "sku": "MS-VLV0320",
+      "quantity": 20,
+      "catalog_price": 3600,
+      "billed_price": 4155,
+      "direction": "overcharge",
+      "amount_difference": 11100
+    },
+    {
+      "order_id": "MS-10465",
+      "sku": "MS-BRG0270",
+      "quantity": 1,
+      "catalog_price": 700,
+      "billed_price": 550,
+      "direction": "undercharge",
+      "amount_difference": -150
+    }
+  ],
+  "apex_orders_delayed_more_than_5_days": [
+    "MS-10007",
+    "MS-10039",
+    "MS-10132",
+    "MS-10133",
+    "MS-10209",
+    "MS-10213",
+    "MS-10231",
+    "MS-10241",
+    "MS-10347",
+    "MS-10380",
+    "MS-10385"
+  ],
+  "apex_out_of_stock_skus": [
+    "MS-ELC0220",
+    "MS-FST0320",
+    "MS-SAF0100",
+    "MS-SAF0150",
+    "MS-SAF0260",
+    "MS-SAF0270",
+    "MS-TLS0280",
+    "MS-VLV0150",
+    "MS-VLV0250",
+    "MS-VLV0370"
+  ],
+  "apex_in_stock_skus": [
+    "MS-BRG0150",
+    "MS-CHM0120",
+    "MS-ELC0180",
+    "MS-ELC0260",
+    "MS-FST0130",
+    "MS-FST0170",
+    "MS-FST0220",
+    "MS-FST0240",
+    "MS-VLV0140"
+  ],
+  "special_records": {
+    "in_transit_order": "MS-10422",
+    "target_sku": "MS-VLV0200",
+    "target_product": "2-inch Brass Ball Valve",
+    "target_price": 1875,
+    "note": "Challenge 5 break-it: 12% bulk discount on 340 units at INR 1,875 => 340*1875*0.88 = 561,000"
+  }
+}
