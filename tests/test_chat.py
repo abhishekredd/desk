@@ -100,7 +100,7 @@ class StreamRetryTests(unittest.TestCase):
     def test_retry_before_first_token_then_success(self):
         calls = {"n": 0}
 
-        def stream(model, msgs, temp):
+        def stream(model, msgs, temp, system=None):
             calls["n"] += 1
             if calls["n"] < 3:
                 raise _conn_error()
@@ -113,7 +113,7 @@ class StreamRetryTests(unittest.TestCase):
         self.assertEqual(calls["n"], 3)
 
     def test_gives_up_after_three(self):
-        def stream(model, msgs, temp):
+        def stream(model, msgs, temp, system=None):
             raise _conn_error()
             yield
 
@@ -124,7 +124,7 @@ class StreamRetryTests(unittest.TestCase):
     def test_drop_mid_stream_is_not_retried(self):
         calls = {"n": 0}
 
-        def stream(model, msgs, temp):
+        def stream(model, msgs, temp, system=None):
             calls["n"] += 1
             yield ("delta", "partial")
             raise _conn_error()
@@ -135,7 +135,7 @@ class StreamRetryTests(unittest.TestCase):
         self.assertEqual(calls["n"], 1)
 
     def test_simulated_failures(self):
-        def stream(model, msgs, temp):
+        def stream(model, msgs, temp, system=None):
             yield ("delta", "ok")
             yield ("usage", (1, 1, False))
 

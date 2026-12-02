@@ -82,7 +82,98 @@ desk> The second category was **fasteners**.
 
 Used 400 token imit to save token and it forgot first few questions, when did pin first it was storing the initial questions
 ### C3 Structured outputs
+## C3 Structured outputs  (DONE, tag ch03)
+Provider/model: Azure OpenAI gpt-6.2-sol, Responses API, strict JSON-schema mode. Hours: [..]
+
+### Design
+- Schema `OrderRequest` (Pydantic): customer, intent, secondary_intents, order_id, line_items
+  (sku, description, quantity, unit), requested_date, urgency, confidence, summary.
+- Multi-intent rule (explicit): `intent` = primary, priority complaint > return > order > status > other.
+  `secondary_intents` = the rest. Cancellations and policy questions = "other".
+  Known limit: one flat record cannot say which line item belongs to which intent.
+- Two validation layers: the API's strict schema enforces shape; Pydantic enforces what a schema
+  cannot (SKU format, real calendar dates, quantity > 0, confidence 0..1).
+- Repair loop: invalid output is re-sent with the exact errors, max 2 repairs, then needs_review.jsonl.
+- Emails are wrapped in <email> tags and the prompt says to ignore instructions inside them.
+
+### Done when (evidence)
+1. 100% valid or in needs_review: v2 run: 30 emails, valid 30 (first try 30, repaired 0), needs_review 0.
+   v1 run: [paste your first summary line].  Tokens (v2): in 33,753 / out 6,006 = about 1,125 in / 200 out
+   per email. Latency 2.5-11 s per email (mostly 3-4 s). Cost: [n/a, or fill after setting prices].
+2. Accuracy report with one command: `python -m desk eval-extract` (output below).
+3. Multi-intent handled: see the rule above.
+
+### Accuracy on 15 hand-labelled emails
+Labels were drafted by Claude from the email text, then reviewed by me: [state what you changed, or "no changes"].
+| field | v1 | v2 |
+|---|---|---|
+| customer | 100% | 100% |
+| intent | 100% | 100% |
+| secondary_intents | 67% | 60% |
+| order_id | 100% | 100% |
+| requested_date | 93% | 93% |
+| urgency | 73% | 67% |
+| line_items (exact) | 67% | 67% |
+| line items P / R / F1 | 69 / 92 / 79 | 69 / 92 / 79 |
+| ALL fields | 86% (90/105) | 84% (88/105) |
+
+v2 = v1 plus three prompt rules (supporting questions belong to the main intent; line_items only for
+ordered/returned goods; a reply deadline is not a requested date).
+
+### Findings
+- Customer, intent and order_id are reliable (100%). The errors are in secondary_intents, urgency and line_items.
+- Over-tagging: the model adds "other" for supporting questions (proforma invoice, boot sizes, restocking charge).
+- Line-item precision is only 69%: the model also lists products that are merely mentioned (kept MCBs in
+  email_19, damaged elbows in email_15, cancelled valves in email_27).
+- email_13: "confirm by tomorrow" was extracted as requested_date (a reply deadline, not a delivery date).
+- Urgency is subjective. email_29 ("line pe chahiye") is a likely real miss.
+- email_17: my label said quantity 1 ("the wrench"); the schema says null unless a number is written, so the
+  model followed the rule. [Label corrected to null / left as is, baseline measured with original label.]
+- CONFIDENCE IS NOT USEFUL: mean 0.99 on fully correct emails vs 0.98 on emails with errors (v2: 0.99 / 0.98).
+  Self-reported confidence cannot decide what goes to human review. Challenge 13 needs real checks.
+- The prompt change did not help measurably (84% vs 86%, a 2-field difference, within run-to-run noise).
+  The same line_items errors persist, which points at the schema design (a flat record cannot tie items to
+  intents) more than at wording. Caveats: only 15 emails, one run each, and the prompt was tuned on the same
+  15 emails it was scored on. [Only if you checked: the edit was confirmed present in desk/extract.py.]
+- Possible fix to try later: one request per intent (a list of requests) instead of one flat record.
+
+### Break it
+1. Product described in words (`python -m desk check-skus`):
+   - Line items with a SKU: 15. SKU not in catalog.csv: 0. SKU not written in the email: 0.
+   - Line items with NO SKU (words only): 20.
+   - The strict "never guess a SKU" prompt stopped invention, but the model cannot resolve
+     "the 2-inch brass valve" to a SKU. Without catalog access, those 20 lines cannot become an order.
+   - Fix: retrieval over the catalog (Challenge 4) and lookup tools (Challenge 6).
+2. Policy question in chat: [what you asked, what Desk answered, whether it cited anything].
+   Expected finding: it admits it has no policy documents (the honesty rule), so it is safe but cannot answer.
+   Fix: RAG over the policies (Challenge 4).
+3. Structured output guarantees format, not truth. Every output validated, yet 14% of labelled fields were wrong.
+
+### Files committed
+results.jsonl (v1), results_v2.jsonl, needs_review.jsonl (empty), labels/labels.json
+
 ### C4 Naive RAG
+
+
+**What I built:** `ingest` splits the policies into chunks (about 500 tokens, 50 overlap), turns them into embeddings
+and stores them. `ask` finds the 4 most similar chunks and tells the model to answer only from them, with citations.
+Setup: Claude Sonnet 5.5 (Bedrock) for answers; local BAAI/bge-small-en-v1.5 for embeddings (Bedrock Titan gave 403);
+[faiss | flat] as the vector store (Chroma was blocked by company application control).
+**Done when**
+- Policy questions get citations: "What discount applies to 300 units?" -> 7% tier, cited [bulk-pricing.md#1].
+- Out-of-scope question ("Who is the CEO?"): [answered "Not in the documents." / other].
+- Ingest is safe to re-run: the second run embedded 0 chunks and the chunk total stayed the same.
+
+**Break it**
+1. Exact SKU search ("MS-VLV-0200"): returned 4 unrelated chunks. The policies contain no SKUs, so nothing correct
+   existed, but the search gave no sign that nothing matched.
+2. Table question (bulk discount tiers): answered correctly from bulk-pricing.md#1.
+3. Contradiction (opened items): it retrieved both returns policies and said they disagree. 2025-01-01 policy:
+   opened items not returnable. 2026-07-01 policy: returnable within 14 days, 15% restocking fee. It could not say which
+   one applies, because nothing tells it the newer one wins. (Noticing the conflict is partly because my prompt asks for
+   it, and both documents being retrieved was not guaranteed.)
+
+
 ### C5 Advanced RAG, measured   (ablation table here)
 ### C6 Tool calling
 ### C7 Agent loop

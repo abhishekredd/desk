@@ -71,7 +71,7 @@ def extract_text(email_text: str, file: str = "", model: str | None = None,
         tin += comp.input_tokens
         tout += comp.output_tokens
         latency += comp.latency_s
-        used_model = model or llm.os.environ.get("DESK_MODEL", "")
+        used_model = model or llm.default_model()
         try:
             obj = OrderRequest.model_validate_json(comp.text)
         except ValidationError as e:

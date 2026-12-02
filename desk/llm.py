@@ -57,6 +57,19 @@ class Result:
     truncated: bool
 
 
+def provider_name() -> str:
+    return os.environ.get("DESK_PROVIDER", "azure").lower()
+
+
+def default_model() -> str:
+    """DESK_MODEL_<PROVIDER> (e.g. DESK_MODEL_BEDROCK) wins over DESK_MODEL, so switching provider
+    only needs DESK_PROVIDER to change."""
+    m = os.environ.get(f"DESK_MODEL_{provider_name().upper()}") or os.environ.get("DESK_MODEL")
+    if not m:
+        raise DeskError(f"No chat model set. Set DESK_MODEL_{provider_name().upper()} (or DESK_MODEL) in .env.")
+    return m
+
+
 def _require(name: str) -> str:
     value = os.environ.get(name)
     if not value:
@@ -84,11 +97,11 @@ def _azure_call(model, question, temperature):
     return r.output_text, r.usage.input_tokens, r.usage.output_tokens, r.status == "incomplete"
 
 
-def _azure_stream(model, messages, temperature):
+def _azure_stream(model, messages, temperature, system=None):
     """Yield ('delta', text) chunks, then ('usage', (input, output, truncated))."""
     kwargs = {} if temperature is None else {"temperature": temperature}
     stream = _azure_client().responses.create(
-        model=model, instructions=CHAT_SYSTEM_PROMPT, input=messages,
+        model=model, instructions=system or CHAT_SYSTEM_PROMPT, input=messages,
         max_output_tokens=MAX_OUTPUT_TOKENS, stream=True, **kwargs)
     for ev in stream:
         if ev.type == "response.output_text.delta":
@@ -119,10 +132,10 @@ def _anthropic_call(model, question, temperature, bedrock=False):
     return text, r.usage.input_tokens, r.usage.output_tokens, r.stop_reason == "max_tokens"
 
 
-def _anthropic_stream(model, messages, temperature, bedrock=False):
+def _anthropic_stream(model, messages, temperature, system=None, bedrock=False):
     kwargs = {} if temperature is None else {"temperature": temperature}
     with _anthropic_client(bedrock).messages.stream(
-            model=model, system=CHAT_SYSTEM_PROMPT, max_tokens=min(MAX_OUTPUT_TOKENS, 4096),
+            model=model, system=system or CHAT_SYSTEM_PROMPT, max_tokens=min(MAX_OUTPUT_TOKENS, 4096),
             messages=messages, **kwargs) as s:
         for t in s.text_stream:
             yield ("delta", t)
@@ -140,7 +153,7 @@ def _provider():
         import anthropic
         return (anthropic,
                 lambda m, q, t: _anthropic_call(m, q, t, bedrock=True),
-                lambda m, msgs, t: _anthropic_stream(m, msgs, t, bedrock=True))
+                lambda m, msgs, t, system=None: _anthropic_stream(m, msgs, t, system=system, bedrock=True))
     if name == "anthropic":
         import anthropic
         return anthropic, _anthropic_call, _anthropic_stream
@@ -155,12 +168,13 @@ def _describe(e: Exception) -> str:
     return type(e).__name__ + (f" (HTTP {status})" if status else "")
 
 
-def _fatal(mod, e: Exception, model: str):
+def _fatal(mod, e: Exception, model: str, env: str = "DESK_MODEL"):
     """Translate a non-retryable SDK error into a DeskError; None if it is not an API error."""
     if isinstance(e, mod.AuthenticationError):
         return DeskError("Authentication failed (401). Check the API key in your .env file.")
     if isinstance(e, mod.NotFoundError):
-        return DeskError(f"Model or deployment '{model}' not found (404). Check DESK_MODEL and the base URL.")
+        return DeskError(f"Model or deployment '{model}' not found (404). Check {env} (it must be the "
+                         "deployment name) and the base URL.")
     if isinstance(e, mod.BadRequestError):
         return DeskError(f"The API rejected the request (400): {getattr(e, 'message', e)}")
     if isinstance(e, mod.APIStatusError):
@@ -179,11 +193,28 @@ def _giving_up(e: Exception) -> DeskError:
                      "Try again in a minute, or check your network and quota.")
 
 
+def with_retries(fn, mod, model: str, env: str = "DESK_MODEL"):
+    """Run fn() with the standard retry/backoff (429, timeouts, connection errors, 5xx)."""
+    retryable = (mod.RateLimitError, mod.APIConnectionError, mod.InternalServerError)
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return fn()
+        except retryable as e:
+            if attempt == MAX_ATTEMPTS:
+                raise _giving_up(e) from e
+            _backoff(attempt, e)
+        except Exception as e:
+            fatal = _fatal(mod, e, model, env)
+            if fatal:
+                raise fatal from e
+            raise
+
+
 # ------------------------------------------------------------------ public API
 def ask(question: str, model: str | None = None, temperature: float | None = None,
         simulate_failures: int = 0) -> Result:
     """Challenge 1: one request, one answer."""
-    model = model or _require("DESK_MODEL")
+    model = model or default_model()
     mod, call, _ = _provider()
     retryable = (mod.RateLimitError, mod.APIConnectionError, mod.InternalServerError, SimulatedRateLimit)
     start = time.perf_counter()
@@ -205,14 +236,14 @@ def ask(question: str, model: str | None = None, temperature: float | None = Non
 
 
 def stream_chat(messages: list[dict], model: str | None = None, temperature: float | None = None,
-                simulate_failures: int = 0):
+                simulate_failures: int = 0, system: str | None = None):
     """Challenge 2: send the whole message list, yield streamed chunks.
 
     Yields ('delta', text) repeatedly, then one ('usage', (input, output, truncated)).
     Retries happen only BEFORE the first token arrives; a drop mid-answer raises DeskError,
     because silently re-sending would print a duplicated, half-different answer.
     """
-    model = model or _require("DESK_MODEL")
+    model = model or default_model()
     mod, _, stream = _provider()
     retryable = (mod.RateLimitError, mod.APIConnectionError, mod.InternalServerError, SimulatedRateLimit)
     for attempt in range(1, MAX_ATTEMPTS + 1):
@@ -220,7 +251,7 @@ def stream_chat(messages: list[dict], model: str | None = None, temperature: flo
         try:
             if attempt <= simulate_failures:
                 raise SimulatedRateLimit("simulated 429 Too Many Requests")
-            for item in stream(model, messages, temperature):
+            for item in stream(model, messages, temperature, system):
                 if item[0] == "delta":
                     started = True
                 yield item
@@ -297,7 +328,7 @@ def generate_json(system: str, messages: list[dict], schema: dict, schema_name: 
 
     Returns the raw JSON TEXT. The caller validates it; the API's schema mode is not trusted blindly.
     """
-    model = model or _require("DESK_MODEL")
+    model = model or default_model()
     mod, call = _json_provider()
     retryable = (mod.RateLimitError, mod.APIConnectionError, mod.InternalServerError, SimulatedRateLimit)
     start = time.perf_counter()
@@ -318,12 +349,16 @@ def generate_json(system: str, messages: list[dict], schema: dict, schema_name: 
             raise
 
 
+def _price(kind: str):
+    base = f"DESK_PRICE_{kind}_PER_M"
+    return os.environ.get(f"{base}_{provider_name().upper()}") or os.environ.get(base)
+
+
 def cost_usd(input_tokens: int, output_tokens: int) -> float | None:
-    """Needs DESK_PRICE_IN_PER_M / DESK_PRICE_OUT_PER_M (USD per 1M tokens) in .env.
-    Returns None (shown as n/a) if either is missing or not a number."""
+    """USD per 1M tokens from DESK_PRICE_IN_PER_M_<PROVIDER> / DESK_PRICE_OUT_PER_M_<PROVIDER>
+    (or the unsuffixed DESK_PRICE_IN_PER_M / _OUT_PER_M). None (shown as n/a) if missing or not a number."""
     try:
-        pin = float(os.environ["DESK_PRICE_IN_PER_M"])
-        pout = float(os.environ["DESK_PRICE_OUT_PER_M"])
-    except (KeyError, ValueError):
+        pin, pout = float(_price("IN")), float(_price("OUT"))
+    except (TypeError, ValueError):
         return None
     return input_tokens * pin / 1e6 + output_tokens * pout / 1e6

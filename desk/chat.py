@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from . import llm
+from . import llm, rag
 
 ROOT = Path(__file__).resolve().parent.parent
 SESSIONS = ROOT / "sessions"
@@ -22,6 +22,7 @@ HELP = """Commands:
   /load <name>    load a saved session and continue it
   /list           list saved sessions
   /history        show what is currently in the history
+  /debug          toggle printing of the retrieved chunks each turn (RAG only)
   /paste          send a multi-line message (finish with a line containing only /end)
   /file <paths> [-- instruction]
                   send the contents of text file(s) as ONE message; globs work, e.g.
@@ -145,7 +146,8 @@ def load_session(name: str, s: Session) -> None:
 
 
 # ------------------------------------------------------------------ one chat turn
-def run_turn(s: Session, text: str, model, temperature, limit: int, pin_first: bool) -> None:
+def run_turn(s: Session, text: str, model, temperature, limit: int, pin_first: bool,
+             retriever=None, debug: bool = False, top_k: int = rag.TOP_K) -> None:
     s.messages.append({"role": "user", "content": text})
     dropped = trim(s.messages, limit, pin_first)
     if dropped:
@@ -154,11 +156,26 @@ def run_turn(s: Session, text: str, model, temperature, limit: int, pin_first: b
     if history_tokens(s.messages) > limit:
         print("[window] warning: the latest message alone is over the limit; sending it anyway")
 
+    # Naive RAG: retrieve with the RAW latest message (no query rewriting; Challenge 5 fixes that).
+    # Only the plain question is kept in history; the retrieved context is sent for this turn only.
+    send, system, hits = s.messages, None, []
+    if retriever is not None:
+        try:
+            hits = retriever.retrieve(text, top_k)
+        except llm.DeskError as e:
+            s.messages.pop()
+            print(f"desk: error: {e}\n(your message was not added to the history; send it again)")
+            return
+        if debug:
+            print(rag.format_hits(hits))
+        send = s.messages[:-1] + [{"role": "user", "content": rag.augment(text, hits)}]
+        system = rag.RAG_SYSTEM
+
     start = time.perf_counter()
     first, parts, usage = None, [], None
     print("desk> ", end="", flush=True)
     try:
-        for kind, val in llm.stream_chat(s.messages, model=model, temperature=temperature):
+        for kind, val in llm.stream_chat(send, model=model, temperature=temperature, system=system):
             if kind == "delta":
                 if first is None:
                     first = time.perf_counter() - start
@@ -190,6 +207,13 @@ def run_turn(s: Session, text: str, model, temperature, limit: int, pin_first: b
     s.turns += 1
     if truncated:
         print("[warning: the answer was cut off at the output token limit]")
+    if retriever is not None:
+        cited, bad = rag.check_citations(answer, hits)
+        if cited or bad:
+            note = "cited: " + (", ".join(cited) or "nothing")
+            if bad:
+                note += " | WARNING cites chunks that were NOT retrieved: " + ", ".join(bad)
+            print(f"[{note}]")
     cost = llm.cost_usd(s.tin, s.tout)
     cost_s = f" | cost ${cost:.5f}" if cost is not None else ""
     print(f"[turn {s.turns} | in {tin} out {tout} | first token {first or 0:.1f}s, total "
@@ -198,11 +222,22 @@ def run_turn(s: Session, text: str, model, temperature, limit: int, pin_first: b
 
 
 # ------------------------------------------------------------------ the loop
-def run_chat(model=None, temperature=None, limit: int = DEFAULT_LIMIT, pin_first: bool = False) -> int:
+def run_chat(model=None, temperature=None, limit: int = DEFAULT_LIMIT, pin_first: bool = False,
+             use_rag: bool = True, debug: bool = False, top_k: int = rag.TOP_K) -> int:
     s = Session()
-    shown_model = model or os.environ.get("DESK_MODEL", "?")
+    try:
+        shown_model = model or llm.default_model()
+    except llm.DeskError:
+        shown_model = "(no model set)"
+    retriever = None
+    if use_rag:
+        try:
+            retriever = rag.Retriever()
+        except llm.DeskError as e:
+            print(f"[RAG is OFF: {e}]")
     print(f"Desk chat | model {shown_model} | history window ~{limit} tokens"
-          f"{' | first exchange pinned' if pin_first else ''}")
+          f"{' | first exchange pinned' if pin_first else ''}"
+          f" | RAG {'on, top-' + str(top_k) if retriever else 'off'}")
     print("Type /help for commands.\n")
     while True:
         try:
@@ -219,6 +254,9 @@ def run_chat(model=None, temperature=None, limit: int = DEFAULT_LIMIT, pin_first
                 return 0
             elif cmd == "/help":
                 print(HELP)
+            elif cmd == "/debug":
+                debug = not debug
+                print(f"[debug {'on' if debug else 'off'}]")
             elif cmd == "/reset":
                 s.reset()
                 print("[conversation cleared]")
@@ -234,7 +272,7 @@ def run_chat(model=None, temperature=None, limit: int = DEFAULT_LIMIT, pin_first
             elif cmd == "/paste":
                 text = read_paste()
                 if text:
-                    run_turn(s, text, model, temperature, limit, pin_first)
+                    run_turn(s, text, model, temperature, limit, pin_first, retriever, debug, top_k)
                 else:
                     print("[nothing to send]")
             elif cmd == "/file":
@@ -244,7 +282,7 @@ def run_chat(model=None, temperature=None, limit: int = DEFAULT_LIMIT, pin_first
                     print(f"desk: error: {e}")
                     continue
                 print(f"[sending {len(text):,} characters as one message]")
-                run_turn(s, text, model, temperature, limit, pin_first)
+                run_turn(s, text, model, temperature, limit, pin_first, retriever, debug, top_k)
             elif cmd in ("/save", "/load"):
                 if not _valid_name(arg):
                     print(f"Usage: {cmd} <name>   (letters, digits, - and _ only, up to 40 characters)")
@@ -260,4 +298,4 @@ def run_chat(model=None, temperature=None, limit: int = DEFAULT_LIMIT, pin_first
             else:
                 print(f"Unknown command {cmd}. Type /help.")
             continue
-        run_turn(s, line, model, temperature, limit, pin_first)
+        run_turn(s, line, model, temperature, limit, pin_first, retriever, debug, top_k)

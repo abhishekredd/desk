@@ -3,3 +3,4 @@ openai
 python-dotenv
 pydantic
 boto3
+chromadb

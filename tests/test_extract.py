@@ -150,6 +150,17 @@ class EvalTests(unittest.TestCase):
         self.assertFalse(res["intent"])
         self.assertTrue(res["customer"])
 
+    def test_mixed_none_sku_and_quantity_do_not_crash(self):
+        label = self.label(line_items=[{"sku": None, "quantity": 2}, {"sku": "MS-BRG0210", "quantity": 24},
+                                       {"sku": None, "quantity": None}])
+        data = {**GOOD, "secondary_intents": [], "line_items": [
+            {"sku": "MS-BRG0210", "description": None, "quantity": 24, "unit": None},
+            {"sku": None, "description": "x", "quantity": None, "unit": None},
+            {"sku": None, "description": "y", "quantity": 2, "unit": "dozen"}]}
+        self.assertTrue(evaluate.compare(label, data)["line_items"])   # same items, different order
+        data["line_items"].pop()
+        self.assertFalse(evaluate.compare(label, data)["line_items"])
+
     def test_needs_review_counts_as_wrong(self):
         self.assertFalse(any(evaluate.compare(self.label(), None).values()))
 
