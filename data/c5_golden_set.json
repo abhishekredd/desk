@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "description": "40-question retrieval golden set for Meridian policies. Expected IDs are structure-aware section chunk IDs. Human-review labels before final scoring.",
+  "questions": 40,
+  "items": [
+    {
+      "id": "Q01",
+      "question": "What discount applies to an order line of 340 units?",
+      "expected_chunk_ids": [
+        "bulk-pricing.md#2-discount-tiers"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q02",
+      "question": "What is the discount for 50 to 199 units?",
+      "expected_chunk_ids": [
+        "bulk-pricing.md#2-discount-tiers"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q03",
+      "question": "What discount applies at 500 units or more?",
+      "expected_chunk_ids": [
+        "bulk-pricing.md#2-discount-tiers"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q04",
+      "question": "Is the bulk discount applied to every unit on the line or only units above the threshold?",
+      "expected_chunk_ids": [
+        "bulk-pricing.md#3-pricing-rules"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q05",
+      "question": "Who approves a discount outside the published tiers?",
+      "expected_chunk_ids": [
+        "bulk-pricing.md#4-sales-manager-approval"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q06",
+      "question": "What is the return window for an opened item under the current policy?",
+      "expected_chunk_ids": [
+        "returns-policy-2026.md#2-unopened-and-opened-items"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q07",
+      "question": "What restocking fee applies to opened items under the current returns policy?",
+      "expected_chunk_ids": [
+        "returns-policy-2026.md#2-unopened-and-opened-items"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q08",
+      "question": "What is the return window for unopened items?",
+      "expected_chunk_ids": [
+        "returns-policy-2026.md#1-scope-and-return-windows"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q09",
+      "question": "How soon must a damaged-on-arrival item be reported?",
+      "expected_chunk_ids": [
+        "returns-policy-2026.md#3-defective-on-arrival-items"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q10",
+      "question": "Can hazardous goods be returned after shipment?",
+      "expected_chunk_ids": [
+        "returns-policy-2026.md#4-hazardous-goods"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q11",
+      "question": "What did the older 2025 policy say about opened items?",
+      "expected_chunk_ids": [
+        "returns-policy.md#1-return-eligibility"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q12",
+      "question": "Which opened-item policy is newer, and what does it allow?",
+      "expected_chunk_ids": [
+        "returns-policy-2026.md#2-unopened-and-opened-items"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q13",
+      "question": "What should a customer provide when reporting damaged or wrong goods?",
+      "expected_chunk_ids": [
+        "damaged-goods-claims.md#2-reporting-a-claim"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q14",
+      "question": "Who pays for reverse pickup when goods are damaged or wrong?",
+      "expected_chunk_ids": [
+        "damaged-goods-claims.md#4-reverse-pickup-and-costs"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q15",
+      "question": "How are damaged-goods claims reviewed and resolved?",
+      "expected_chunk_ids": [
+        "damaged-goods-claims.md#3-review-and-resolution"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q16",
+      "question": "What warranty period applies to electrical products?",
+      "expected_chunk_ids": [
+        "warranty-policy.md#2-warranty-periods-by-category"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q17",
+      "question": "What is excluded from warranty coverage?",
+      "expected_chunk_ids": [
+        "warranty-policy.md#4-exclusions"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q18",
+      "question": "How does a customer submit a warranty claim?",
+      "expected_chunk_ids": [
+        "warranty-policy.md#3-claim-procedure"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q19",
+      "question": "What remedies are available for an approved warranty claim?",
+      "expected_chunk_ids": [
+        "warranty-policy.md#5-remedies"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q20",
+      "question": "What are the delivery delay compensation thresholds?",
+      "expected_chunk_ids": [
+        "shipping-delays-and-compensation.md#2-compensation-and-cancellation"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q21",
+      "question": "What compensation applies when a delivery is more than five business days late?",
+      "expected_chunk_ids": [
+        "shipping-delays-and-compensation.md#2-compensation-and-cancellation"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q22",
+      "question": "What can a customer do if a delivery is more than ten business days late?",
+      "expected_chunk_ids": [
+        "shipping-delays-and-compensation.md#2-compensation-and-cancellation"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q23",
+      "question": "How are business days counted for a delivery delay?",
+      "expected_chunk_ids": [
+        "shipping-delays-and-compensation.md#1-scope-and-delay-calculation"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q24",
+      "question": "What information must be included in a delay notice to a customer?",
+      "expected_chunk_ids": [
+        "shipping-delays-and-compensation.md#3-backorders-and-customer-notices"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q25",
+      "question": "What are the delivery zones and freight charges?",
+      "expected_chunk_ids": [
+        "shipping-and-delivery.md#2-delivery-zones-and-freight-charges"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q26",
+      "question": "When is an order considered dispatched?",
+      "expected_chunk_ids": [
+        "shipping-and-delivery.md#3-dispatch-and-promised-dates"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q27",
+      "question": "What happens when a carrier reports a delivery exception?",
+      "expected_chunk_ids": [
+        "shipping-and-delivery.md#4-carriers-and-delivery-exceptions"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q28",
+      "question": "What payment terms apply to the highest credit tier?",
+      "expected_chunk_ids": [
+        "credit-terms.md#2-credit-tiers-and-payment-terms"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q29",
+      "question": "When can an order be placed on credit hold?",
+      "expected_chunk_ids": [
+        "credit-terms.md#3-credit-exposure-and-order-holds"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q30",
+      "question": "How can a customer request a credit tier upgrade?",
+      "expected_chunk_ids": [
+        "credit-terms.md#5-applying-for-a-tier-upgrade"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q31",
+      "question": "What approval limits apply to customer refunds?",
+      "expected_chunk_ids": [
+        "refunds-and-approvals.md#3-approval-limits"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q32",
+      "question": "How should a refund request be handled?",
+      "expected_chunk_ids": [
+        "refunds-and-approvals.md#2-refund-requests"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q33",
+      "question": "How should the first response to a customer be written?",
+      "expected_chunk_ids": [
+        "customer-communication-standards.md#1-first-response-and-tone"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q34",
+      "question": "What details should be used to identify a customer order?",
+      "expected_chunk_ids": [
+        "customer-communication-standards.md#2-order-identification"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q35",
+      "question": "What customer information must remain confidential?",
+      "expected_chunk_ids": [
+        "customer-communication-standards.md#5-customer-confidentiality"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q36",
+      "question": "When can a customer cancel an order?",
+      "expected_chunk_ids": [
+        "order-cancellation.md#2-cancellation-eligibility"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q37",
+      "question": "How does a customer request an order cancellation?",
+      "expected_chunk_ids": [
+        "order-cancellation.md#3-how-to-request-cancellation"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q38",
+      "question": "How should an invoice pricing dispute be raised?",
+      "expected_chunk_ids": [
+        "pricing-disputes.md#2-customer-disputes"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q39",
+      "question": "How are pricing errors corrected?",
+      "expected_chunk_ids": [
+        "pricing-disputes.md#3-pricing-corrections"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    },
+    {
+      "id": "Q40",
+      "question": "What should be checked before confirming an order line discount?",
+      "expected_chunk_ids": [
+        "bulk-pricing.md#5-order-checks"
+      ],
+      "notes": "Expected source section; review against the policy text before treating as a scored label."
+    }
+  ]
+}

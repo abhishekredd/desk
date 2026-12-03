@@ -11,6 +11,8 @@ dependencies = ["openai>=1.66", "anthropic[bedrock]", "python-dotenv", "pydantic
 [project.optional-dependencies]
 chroma = ["chromadb"]
 faiss = ["faiss-cpu"]
+local-embeddings = ["fastembed"]
+reranker = ["sentence-transformers"]
 
 [project.scripts]
 desk = "desk.cli:main"

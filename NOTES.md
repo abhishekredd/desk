@@ -81,7 +81,6 @@ desk> The second category was **fasteners**.
 | 3-inch PVC ball valve (SKU not provided) | 6 | By 2026-11-02 |
 
 Used 400 token imit to save token and it forgot first few questions, when did pin first it was storing the initial questions
-### C3 Structured outputs
 ## C3 Structured outputs  (DONE, tag ch03)
 Provider/model: Azure OpenAI gpt-6.2-sol, Responses API, strict JSON-schema mode. Hours: [..]
 
@@ -174,7 +173,35 @@ Setup: Claude Sonnet 5.5 (Bedrock) for answers; local BAAI/bge-small-en-v1.5 for
    it, and both documents being retrieved was not guaranteed.)
 
 
-### C5 Advanced RAG, measured   (ablation table here)
+### C5 Advanced RAG, measured (DONE)
+
+**What I built:** Structure-aware chunking (split on headings, keep tables together, add document title, section and effective date), hybrid retrieval (BM25 + dense vectors with reciprocal rank fusion), optional reranking, follow-up query rewriting and LLM faithfulness evaluation.
+
+Setup: Claude Sonnet 5.5 via AWS Bedrock; local BAAI/bge-small-en-v1.5 embeddings; FAISS. Indexed 13 policy documents and 269 chunks, including catalog data.
+
+**Done when**
+- Golden set: 40 questions with expected chunk IDs.
+- Recall@5 target >= 0.85: hybrid achieved 0.950.
+- Exact SKU lookup: MS-VLV0200 retrieved correctly (2-inch Brass Ball Valve, INR 1,875).
+- Contradictory policy: both versions retrieved; Desk identifies the conflict without assuming the newer policy supersedes the older one.
+- Faithfulness judge: passed, with no unsupported claims.
+
+**Retrieval ablation**
+
+| Method | Recall@5 | MRR |
+|---|---:|---:|
+| Dense | 0.925 | 0.805 |
+| BM25 | 0.775 | 0.607 |
+| Hybrid | 0.950 | 0.720 |
+| Hybrid + reranking | 0.875 | 0.828 |
+
+C4 baseline: Recall@5 1.000, MRR 0.848 (document-level; not directly comparable with C5 chunk-level results).
+
+**Break it**
+1. Order status (MS-10422): Desk correctly said order status was not in the documents. Faithfulness passed.
+2. Bulk discount: 340 × INR 1,875; correctly calculated 7% discount = INR 44,625 and subtotal = INR 5,92,875. Faithfulness passed.
+3. Cancellation (MS-10422): explained the cancellation process and eligibility, without claiming to cancel the order. Faithfulness passed.
+
 ### C6 Tool calling
 ### C7 Agent loop
 ### C8 MCP

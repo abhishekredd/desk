@@ -44,12 +44,37 @@ def main(argv=None) -> int:
     ext.add_argument("--out", default="results.jsonl", help="output file (default results.jsonl)")
     lab = sub.add_parser("label-template", help="create labels/labels.json for you to fill in by hand")
     lab.add_argument("--force", action="store_true", help="overwrite existing labels (careful!)")
+    c5ing = sub.add_parser("c5-ingest", help="build the Challenge 5 structure-aware policy index")
+    c5ing.add_argument("--policies", default="policies", help="policy Markdown folder")
+    c5ev = sub.add_parser("c5-eval", help="score the 40-question Challenge 5 golden set")
+    c5ev.add_argument("--mode", choices=["c4", "dense", "bm25", "hybrid"], default="hybrid")
+    c5ev.add_argument("--rerank", action="store_true", help="rerank top 20 with optional cross-encoder")
+    c5ask = sub.add_parser("c5-ask", help="answer a policy question using the Challenge 5 retriever")
+    c5ask.add_argument("question", nargs="+")
+    c5ask.add_argument("--mode", choices=["dense", "bm25", "hybrid"], default="hybrid")
+    c5ask.add_argument("--rerank", action="store_true")
+    c5ask.add_argument("--judge", action="store_true", help="run an LLM faithfulness check after answering")
+    sub.add_parser("c5-chat", help="interactive C5 chat with standalone follow-up query rewriting")
+    c5sr = sub.add_parser("c5-search", help="search the Challenge 5 index")
+    c5sr.add_argument("query", nargs="+")
+    c5sr.add_argument("--mode", choices=["dense", "bm25", "hybrid"], default="hybrid")
+    c5sr.add_argument("--rerank", action="store_true")
     ev = sub.add_parser("eval-extract", help="print field-level accuracy against your hand labels")
     ev.add_argument("--results", default="results.jsonl")
     sk = sub.add_parser("check-skus", help="check extracted SKUs against catalog.csv and the email text")
     sk.add_argument("--results", default="results.jsonl")
     args = parser.parse_args(argv)
 
+    if args.cmd == "c5-ingest":
+        return _guarded(lambda: _c5_ingest(args.policies))
+    if args.cmd == "c5-eval":
+        return _guarded(lambda: _c5_eval(args.mode, args.rerank))
+    if args.cmd == "c5-search":
+        return _guarded(lambda: _c5_search(" ".join(args.query), args.mode, args.rerank))
+    if args.cmd == "c5-ask":
+        return _guarded(lambda: _c5_ask(" ".join(args.question), args.mode, args.rerank, args.judge))
+    if args.cmd == "c5-chat":
+        return _guarded(_c5_chat)
     if args.cmd == "extract":
         if args.file:
             return extract.run_single(args.file, args.model, args.temperature)
@@ -164,4 +189,59 @@ def _embed_test() -> int:
     print(f"similarity, unrelated topics              : {unrelated:.3f}")
     print("OK: looks semantic." if related > unrelated + 0.05 else
           "WARNING: related and unrelated texts score alike. This embedder is not semantic (hash?).")
+    return 0
+
+
+def _c5_ingest(policies: str) -> int:
+    from pathlib import Path
+    st = rag.build_index(policy_dir=Path(policies))
+    print(f"C5 index: {st['index']}")
+    print(f"{st['policy_documents']} policy documents (+ catalog if present) -> {st['chunks']} chunks")
+    print(f"embedding space: {st['embed_id']}")
+    return 0
+
+def _c5_eval(mode: str, rerank: bool) -> int:
+    result = rag.evaluate_c4_baseline() if mode == "c4" else rag.evaluate(mode=mode, rerank=rerank)
+    print(f"Questions: {result['questions']}")
+    print(f"Recall@5:  {result['recall_at_5']:.3f}")
+    print(f"MRR:       {result['mrr']:.3f}")
+    if mode == "c4": print("Note: C4 baseline is document-level because its fixed-size chunk IDs do not match C5 section labels.")
+    return 0
+
+def _c5_search(query: str, mode: str, rerank: bool) -> int:
+    hits = rag.retrieve(query, top_k=5, mode=mode, use_reranker=rerank)
+    hits = rag.prefer_latest_policy(hits, query)
+    for rank, (chunk, score) in enumerate(hits, 1):
+        print(f"{rank}. [{chunk.id}] effective={chunk.effective_date} score={score:.5f}")
+        print("   " + " ".join(chunk.text.split())[:420])
+    return 0
+
+
+def _c5_ask(question: str, mode: str, rerank: bool, judge: bool=False) -> int:
+    answer, hits = rag.answer(question, mode=mode, rerank=rerank)
+    print(answer)
+    print("\nRetrieved sources:")
+    for hit in hits:
+        print(f"- [{hit.id}] (effective {hit.effective_date})")
+    if judge:
+        print("\nLLM faithfulness judge:")
+        print(rag.judge_faithfulness(question, answer, hits))
+    print("\nSpot-check: verify each factual claim against the cited policy text.")
+    return 0
+
+def _c5_chat() -> int:
+    history = []
+    print("Desk C5 chat. Type /quit to exit.")
+    while True:
+        try:
+            question = input("you> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not question: continue
+        if question.lower() in {"/quit", "/exit"}: break
+        answer, hits = rag.answer(question, history=history)
+        print(f"desk> {answer}")
+        print("sources: " + ", ".join(f"[{h.id}]" for h in hits))
+        history.extend([{"role":"user","content":question},{"role":"assistant","content":answer}])
     return 0
