@@ -6,3 +6,4 @@ chroma/
 outbox/
 sessions/
 *.egg-info/
+logs/

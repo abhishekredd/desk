@@ -63,6 +63,9 @@ def main(argv=None) -> int:
     ev.add_argument("--results", default="results.jsonl")
     sk = sub.add_parser("check-skus", help="check extracted SKUs against catalog.csv and the email text")
     sk.add_argument("--results", default="results.jsonl")
+    agent = sub.add_parser("agent", help="run the Challenge 6 tool-calling agent")
+    agent.add_argument("question", nargs="+")
+    agent.add_argument("--max-rounds", type=int, default=8, help="maximum model/tool round trips (default 8)")
     args = parser.parse_args(argv)
 
     if args.cmd == "c5-ingest":
@@ -75,6 +78,8 @@ def main(argv=None) -> int:
         return _guarded(lambda: _c5_ask(" ".join(args.question), args.mode, args.rerank, args.judge))
     if args.cmd == "c5-chat":
         return _guarded(_c5_chat)
+    if args.cmd == "agent":
+        return _guarded(lambda: _agent(" ".join(args.question), args.max_rounds))
     if args.cmd == "extract":
         if args.file:
             return extract.run_single(args.file, args.model, args.temperature)
@@ -228,6 +233,16 @@ def _c5_ask(question: str, mode: str, rerank: bool, judge: bool=False) -> int:
         print(rag.judge_faithfulness(question, answer, hits))
     print("\nSpot-check: verify each factual claim against the cited policy text.")
     return 0
+
+
+def _agent(question: str, max_rounds: int) -> int:
+    from . import tools
+    if max_rounds < 1 or max_rounds > 20:
+        raise llm.DeskError("--max-rounds must be between 1 and 20")
+    print(tools.run_agent(question, max_rounds=max_rounds))
+    print(f"\nTool-call log: {tools.LOG_PATH.relative_to(tools.ROOT)}")
+    return 0
+
 
 def _c5_chat() -> int:
     history = []

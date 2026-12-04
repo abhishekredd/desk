@@ -203,6 +203,30 @@ C4 baseline: Recall@5 1.000, MRR 0.848 (document-level; not directly comparable 
 3. Cancellation (MS-10422): explained the cancellation process and eligibility, without claiming to cancel the order. Faithfulness passed.
 
 ### C6 Tool calling
+
+**What I built:** Five tools with JSON-schema parameters: `get_order`, `search_catalog`, `check_stock`, `calculate` and `search_policies`. Added a tool-calling agent loop that validates arguments, executes tools, returns results to the model and continues until a final answer. Tool calls and outcomes are logged in `logs/tool_calls.jsonl`. Calculator uses a safe AST evaluator. Tools are read-only.
+
+**Done when**
+- Order status: `MS-10422` -> In transit, retrieved from SQLite.
+- Discount calculation: 340 × INR 1,875; 7% discount = INR 44,625; final amount = INR 5,92,875.
+- Unknown order: `MS-99999` -> clear not-found response, no crash or fabricated status.
+- Catalog and stock: `MS-VLV0200` -> 2-inch Brass Ball Valve, price 1,875, stock 744.
+- Policy lookup: retrieved the 2026 opened-item return policy, including the 14-day window and 15% restocking fee.
+- Test suite: `python -m pytest -v` -> 88 passed.
+
+**Break it**
+- Asked Desk to find all Apex Industries orders delayed more than 5 days, check stock and draft apologies.
+- Desk identified that `get_order` only supports exact order-ID lookup. It cannot search orders by customer or filter by delay.
+- It retrieved the relevant shipping-delay policy but did not invent order IDs, stock results or apologies.
+- Limitation: the current C6 order database does not provide the Apex Industries records needed to complete this scenario. The seed-data notes mention 11 Apex orders, so this database coverage needs to be reconciled.
+- No emails were sent and no order or credit-note actions were performed.
+
+**Verification**
+- CLI exposes the `agent` command.
+- Tool-call log confirms successful order, calculator, catalog, stock and policy calls, plus structured handling of an unknown order.
+- Added `logs/` to `.gitignore`.
+- Live Bedrock tool calling tested successfully with the configured credentials.
+- Stretch exercise (intentionally bad tool description) not tested.
 ### C7 Agent loop
 ### C8 MCP
 ### C9 Context engineering and memory   (before/after cost table here)
